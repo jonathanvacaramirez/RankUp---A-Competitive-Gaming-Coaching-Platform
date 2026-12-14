@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T07:26:22Z",
+  "title": "Design System: RankUp",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#101114",
+        "tonalRamp": [
+          "oklch(15% 0.01 265)",
+          "oklch(26% 0.01 265)",
+          "oklch(37% 0.01 265)",
+          "oklch(49% 0.01 265)",
+          "oklch(60% 0.01 265)",
+          "oklch(72% 0.01 265)",
+          "oklch(83% 0.01 265)",
+          "oklch(95% 0.01 265)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 265)",
+          "oklch(26% 0 265)",
+          "oklch(37% 0 265)",
+          "oklch(49% 0 265)",
+          "oklch(60% 0 265)",
+          "oklch(72% 0 265)",
+          "oklch(83% 0 265)",
+          "oklch(95% 0 265)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Blue",
+        "canonical": "#183dff",
+        "tonalRamp": [
+          "oklch(15% 0.05 265)",
+          "oklch(26% 0.11 265)",
+          "oklch(37% 0.18 265)",
+          "oklch(49% 0.24 265)",
+          "oklch(60% 0.2 265)",
+          "oklch(72% 0.13 265)",
+          "oklch(83% 0.08 265)",
+          "oklch(95% 0.02 265)"
+        ]
+      },
+      "hover": {
+        "role": "primary",
+        "displayName": "Hover",
+        "canonical": "#0927c7",
+        "tonalRamp": [
+          "oklch(15% 0.05 265)",
+          "oklch(26% 0.11 265)",
+          "oklch(37% 0.18 265)",
+          "oklch(49% 0.24 265)",
+          "oklch(60% 0.2 265)",
+          "oklch(72% 0.13 265)",
+          "oklch(83% 0.08 265)",
+          "oklch(95% 0.02 265)"
+        ]
+      },
+      "fit": {
+        "role": "primary",
+        "displayName": "Fit",
+        "canonical": "#1433c8",
+        "tonalRamp": [
+          "oklch(15% 0.05 265)",
+          "oklch(26% 0.11 265)",
+          "oklch(37% 0.18 265)",
+          "oklch(49% 0.24 265)",
+          "oklch(60% 0.2 265)",
+          "oklch(72% 0.13 265)",
+          "oklch(83% 0.08 265)",
+          "oklch(95% 0.02 265)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#4d505a",
+        "tonalRamp": [
+          "oklch(15% 0.01 265)",
+          "oklch(26% 0.01 265)",
+          "oklch(37% 0.01 265)",
+          "oklch(49% 0.01 265)",
+          "oklch(60% 0.01 265)",
+          "oklch(72% 0.01 265)",
+          "oklch(83% 0.01 265)",
+          "oklch(95% 0.01 265)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#ccd0d8",
+        "tonalRamp": [
+          "oklch(15% 0.01 265)",
+          "oklch(26% 0.01 265)",
+          "oklch(37% 0.01 265)",
+          "oklch(49% 0.01 265)",
+          "oklch(60% 0.01 265)",
+          "oklch(72% 0.01 265)",
+          "oklch(83% 0.01 265)",
+          "oklch(95% 0.01 265)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#abb0ba",
+        "tonalRamp": [
+          "oklch(15% 0.01 265)",
+          "oklch(26% 0.01 265)",
+          "oklch(37% 0.01 265)",
+          "oklch(49% 0.01 265)",
+          "oklch(60% 0.01 265)",
+          "oklch(72% 0.01 265)",
+          "oklch(83% 0.01 265)",
+          "oklch(95% 0.01 265)"
+        ]
+      },
+      "tag": {
+        "role": "neutral",
+        "displayName": "Tag",
+        "canonical": "#f0f1f4",
+        "tonalRamp": [
+          "oklch(15% 0.01 265)",
+          "oklch(26% 0.01 265)",
+          "oklch(37% 0.01 265)",
+          "oklch(49% 0.01 265)",
+          "oklch(60% 0.01 265)",
+          "oklch(72% 0.01 265)",
+          "oklch(83% 0.01 265)",
+          "oklch(95% 0.01 265)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title"
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "Coach name"
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Section headings"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "General copy"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels"
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Primary actions"
+      }
+    },
+    "shadows": [
+
+    ],
+    "motion": [
+      {
+        "name": "Roster wipe",
+        "value": "320ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Only when reduced motion is off."
+      },
+      {
+        "name": "Portrait zoom",
+        "value": "400ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Only when reduced motion is off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Roster gutters",
+        "value": "1150px"
+      },
+      {
+        "name": "Stack filters above roster",
+        "value": "980px"
+      },
+      {
+        "name": "Single column",
+        "value": "680px"
+      },
+      {
+        "name": "Region type",
+        "value": "480px"
+      },
+      {
+        "name": "Compact submit",
+        "value": "360px"
+      },
+      {
+        "name": "Card container",
+        "value": "390px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Find coaches",
+      "kind": "button",
+      "refersTo": "primary",
+      "description": "Apply the filters.",
+      "html": "<button class=\"ds-primary\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"M15 15l6 6\"/></svg>Find coaches</button>",
+      "css": ".ds-primary{box-sizing:border-box;font:400 16px \"Inter Variable\",sans-serif;color:var(--ink,#101114);display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:0;background:none;padding:0;text-decoration:none;}.ds-primary{background:var(--blue,#183dff);color:white;font-weight:700;font-size:15px;border-radius:5px;min-height:46px}.ds-primary:hover,.ds-primary:active{background:#0927c7}.ds-primary{width:100%;height:48px}.ds-primary:focus-visible{outline:3px solid var(--blue,#183dff);outline-offset:4px}"
+    },
+    {
+      "name": "View profile",
+      "kind": "button",
+      "refersTo": "profile-link",
+      "description": "Open a coach profile.",
+      "html": "<a class=\"ds-profile-link\" href=\"#coach/1\">View profile<svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M5 19L19 5M6 5h13v13\"/></svg></a>",
+      "css": ".ds-profile-link{box-sizing:border-box;font:400 16px \"Inter Variable\",sans-serif;color:var(--ink,#101114);display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:0;background:none;padding:0;text-decoration:none;}.ds-profile-link{background:var(--blue,#183dff);color:white;font-weight:700;font-size:15px;border-radius:5px;min-height:46px}.ds-profile-link:hover,.ds-profile-link:active{background:#0927c7}.ds-profile-link{padding:0 19px}.ds-profile-link:focus-visible{outline:3px solid var(--blue,#183dff);outline-offset:4px}"
+    },
+    {
+      "name": "Saved coaches",
+      "kind": "nav",
+      "refersTo": "saved",
+      "description": "Switch to the saved roster.",
+      "html": "<button class=\"ds-saved\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z\"/></svg>Saved coaches</button>",
+      "css": ".ds-saved{box-sizing:border-box;font:400 16px \"Inter Variable\",sans-serif;color:var(--ink,#101114);display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:0;background:none;padding:0;text-decoration:none;}.ds-saved{min-height:44px;font:650 15px 'Inter Variable',sans-serif}.ds-saved:hover,.ds-saved:active,.ds-saved[aria-pressed=true]{color:var(--blue,#183dff)}.ds-saved[aria-pressed=true] svg{fill:currentColor}.ds-saved:focus-visible{outline:3px solid var(--blue,#183dff);outline-offset:4px}"
+    },
+    {
+      "name": "Reset",
+      "kind": "button",
+      "refersTo": "reset",
+      "description": "Restore the initial search.",
+      "html": "<button class=\"ds-reset\">Reset</button>",
+      "css": ".ds-reset{box-sizing:border-box;font:400 16px \"Inter Variable\",sans-serif;color:var(--ink,#101114);display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:0;background:none;padding:0;text-decoration:none;}.ds-reset{font-size:14px;min-height:34px;text-decoration:underline;text-underline-offset:4px}.ds-reset:hover,.ds-reset:active{color:var(--blue,#183dff)}.ds-reset:focus-visible{outline:3px solid var(--blue,#183dff);outline-offset:4px}"
+    },
+    {
+      "name": "Rank filter",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Choose a competitive rank.",
+      "html": "<label class=\"ds-label\">Your rank<span class=\"ds-field\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M12 2L4 5v7q0 6 8 10 8-4 8-10V5z\"/></svg><select class=\"ds-select\"><option>Gold</option><option>Platinum</option></select><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M6 9l6 6 6-6\"/></svg></span></label>",
+      "css": ".ds-select{box-sizing:border-box;font:400 16px \"Inter Variable\",sans-serif;color:var(--ink,#101114);display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:0;background:none;padding:0;text-decoration:none;}.ds-label{font:650 14px \"Inter Variable\",sans-serif;color:var(--ink,#101114)}.ds-field{display:block;position:relative;margin-top:8px}.ds-field svg{position:absolute;top:15px;left:14px;pointer-events:none}.ds-field svg:last-child{left:auto;right:12px;width:16px}.ds-select{display:block;appearance:none;width:100%;height:48px;border:1px solid #abb0ba;border-radius:5px;padding:0 32px 0 42px;font-size:15px;font-weight:500}.ds-select:hover,.ds-select:active{border-color:var(--ink,#101114)}.ds-select:focus-visible{outline:3px solid var(--blue,#183dff);outline-offset:4px}"
+    },
+    {
+      "name": "Specialty",
+      "kind": "chip",
+      "refersTo": "specialty",
+      "description": "Show a teaching focus.",
+      "html": "<span class=\"ds-specialty\">Game sense</span>",
+      "css": ".ds-specialty{box-sizing:border-box;font:400 16px \"Inter Variable\",sans-serif;color:var(--ink,#101114);}.ds-specialty{display:inline-block;font-weight:600;font-size:13px;padding:6px 10px;background:#f0f1f4;border-radius:4px}"
+    },
+    {
+      "name": "Save coach",
+      "kind": "button",
+      "refersTo": "bookmark",
+      "description": "Toggle the saved state over a portrait.",
+      "html": "<button class=\"ds-bookmark\" aria-pressed=\"false\" aria-label=\"Save Legend\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z\"/></svg></button>",
+      "css": ".ds-bookmark{box-sizing:border-box;font:400 16px \"Inter Variable\",sans-serif;color:var(--ink,#101114);display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:0;background:none;padding:0;text-decoration:none;}.ds-bookmark{height:40px;width:40px;background:#1011148a;color:white;border:1px solid #ffffff94;border-radius:50%}.ds-bookmark:hover,.ds-bookmark:active,.ds-bookmark[aria-pressed=true]{background:var(--blue,#183dff);border-color:var(--blue,#183dff)}.ds-bookmark[aria-pressed=true] svg{fill:currentColor}.ds-bookmark:focus-visible{outline:3px solid white;outline-offset:4px}"
+    },
+    {
+      "name": "Coach cover",
+      "kind": "card",
+      "refersTo": "cover",
+      "description": "Name and rating on the dark fallback when a portrait is absent.",
+      "html": "<article class=\"ds-cover\"><h3>Legend</h3><div><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path fill=\"currentColor\" d=\"M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z\"/></svg><b>4.98</b> (124 reviews)</div></article>",
+      "css": ".ds-cover{box-sizing:border-box;font:400 16px \"Inter Variable\",sans-serif;color:var(--ink,#101114);}.ds-cover{container-type:inline-size;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:2/1;padding:5%;color:white;background:linear-gradient(40deg,#050507ba,transparent 62%),#111}.ds-cover h3{margin:0;text-transform:uppercase;font:400 clamp(34px,12cqw,64px)/1.05 var(--display,\"Anton\",sans-serif);letter-spacing:-.022em;transform:skew(-7deg);transform-origin:left bottom}.ds-cover div{display:flex;align-items:center;gap:6px;font-size:14px;margin-top:10px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Esports magazine",
+    "overview": "Each coach gets a monochrome cover portrait and a name in condensed capitals. The white space beneath each portrait gives players room to compare rates, specialties and session times across a row.",
+    "keyCharacteristics": [
+      "Black type on white paper with cobalt accents.",
+      "Faces on the right and names on the lower left.",
+      "Aligned rates and profile links beneath thin rules."
+    ],
+    "rules": [
+
+    ],
+    "dos": [
+      "**Do** keep the lower left of each 2:1 portrait dark enough to read the name.",
+      "**Do** keep the hourly rate visible beside the profile action."
+    ],
+    "donts": [
+      "**Don't** use condensed display type for comparison details.",
+      "**Don't** add shadows or enclosing borders to roster cards."
+    ]
+  }
+}

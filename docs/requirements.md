@@ -1,0 +1,41 @@
+# Requirements
+
+For each request, capture the user goal, constraints, exclusions and observable acceptance criteria. Give each criterion an ID and link it to a check in the verification report.
+
+## Coach discovery
+
+- CD1. Collect game, game-specific rank, goal, region and editable detected time zone.
+- CD2. Show regional matches first, retain international options, explain fit and display comparable evidence and local session times.
+- CD3. Open a profile and restore search context on return. Support small screens, keyboard access and missing data. Booking and checkout follow separately.
+- CD4. Present the roster as an esports magazine with strong typographic contrast, monochrome portraits, cobalt actions and responsive filters.
+- CD5. Show a selectable shortlist alongside one coach’s details. On phones, use a scrollable coach switcher and collapsible filters. Keep selection valid through searches and bookmark changes.
+
+## Backend requirements
+
+The first milestone replaces bundled profiles with persistent listings. The first product release also requires completed paid bookings. See the [backend plan](../plans/backend.md) and [verification matrix](../reports/verification.md#backend-planning).
+
+### Directory milestone
+
+| ID | Acceptance criterion |
+|---|---|
+| BE1 | An anonymous player can read published listings. Changing a published rate appears on the next fetch without rebuilding React. Drafts, private contact details and payout fields stay inaccessible. Anonymous writes fail. |
+| BE2 | A fresh local database reproduces all eight sample listings across three games. Reapplying seed data preserves IDs and display order without duplicates. Keep fictional content confined to demo and test environments. |
+| BE3 | Matching returns only the chosen game, includes other regions, ranks local coaches first, then rewards rank and goal fit equally. Equal scores preserve directory order. The existing Europe, Gold, aim training search puts Echo and Sagewood first. |
+| BE4 | A saved ID and a direct link such as `#coach/2` resolve across game filters. Unpublishing removes the listing from results and saved counts. A missing link shows an unavailable state. A removed selection falls back to the first available result or an empty state. |
+| BE5 | Dates represent unambiguous instants. Changing the player's time zone changes only presentation. Missing or expired availability shows no upcoming session. Zero reviews and missing review data remain distinguishable. |
+| BE6 | A successful empty response, a failed request and invalid data produce distinct handling. Retrying preserves player choices. A delayed request cannot replace newer results. |
+
+### Coach submissions
+
+| ID | Acceptance criterion |
+|---|---|
+| BE10 | A coach can submit their own listing for staff review. Pending and rejected submissions stay private. Only staff can approve publication. Editing a submission cannot publish unreviewed content. |
+| BE11 | Each coach can offer one game. Concurrent attempts to add a second listing for the same coach fail at the database boundary. |
+
+### Paid booking milestone
+
+| ID | Acceptance criterion |
+|---|---|
+| BE7 | A player can inspect actual session times from a profile. The next time shown in discovery comes from the same inventory. A player requests a time. Only the assigned coach may accept or decline it. Accepted and confirmed sessions cannot overlap for that coach. |
+| BE8 | Only the requesting player can start checkout for a coach-accepted, unexpired request. The server calculates the price from the listing and duration. The checkout shows the coach, time, duration, currency and total. A price change requires renewed agreement. |
+| BE9 | Only a verified successful payment for the expected booking, amount and currency confirms the reservation. Retries and duplicate notifications create one confirmation. Failed or expired payments release the reservation. Players can retrieve only their own booking records. |
