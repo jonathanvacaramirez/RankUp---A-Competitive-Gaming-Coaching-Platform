@@ -18,7 +18,24 @@ interface CoachListingCardProps {
   profile?: boolean;
 }
 
-export function CoachPortrait({ id }: { id: number }) {
+export function CoachPortrait({ coach }: { coach: Coach }) {
+  if (coach.portrait)
+    return (
+      <img
+        alt=""
+        src={coach.portrait}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          zIndex: -2,
+        }}
+      />
+    );
+  if (!coach.demo) return null;
+  const id = coach.id;
   // Portraits are arranged in two columns, with four rows in the sheet.
   const portrait = [1, 4, 5, 6, 8, 7, 2, 3].indexOf(id);
   if (portrait < 0) return null;
@@ -75,7 +92,7 @@ export function CoachListingCard({
   return (
     <article className="card">
       <div className="identity">
-        <CoachPortrait id={id} />
+        <CoachPortrait coach={coach} />
         <div className="byline">
           <h3>{name}</h3>
           <CoachRating review={review} />
@@ -137,7 +154,7 @@ export function CoachListingCard({
       <footer>
         <strong>${hourlyRate}/hr</strong>
         {profile ? (
-          <span>Sample profile</span>
+          coach.demo && <span>Sample profile</span>
         ) : (
           <a
             aria-label={`View profile for ${name}`}

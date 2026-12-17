@@ -34,3 +34,18 @@ December 14, 2026 · Requirements review against the React prototype. npm test p
 | BE9 | Paid booking is a product goal. | Replay payment events, simulate expiry and verify player isolation. |
 | BE10 | Coach submission and staff review screens are pending. | Check draft visibility, unauthorized edits, rejection, resubmission, approval and stale revision handling. |
 | BE11 | The eight examples each represent a single game per coach. | Race two listing inserts with different games for one coach and verify only one succeeds. |
+
+## 2026-12-14 · Local PostgreSQL directory
+
+- BE1 and BE11. Local SQL checks passed for publication filtering, anonymous permissions and duplicate coach rejection. A joined-view PATCH returned HTTP 500 with PostgreSQL 55000. The test checks this specific refusal. Concurrent insert testing remains pending.
+- BE2–BE3. Replayed seed, compared eight REST listings and checked Europe ordering. All three backend tests passed.
+- BE4–BE6. Headless Chrome passed at 320, 390, 768, 1024 and 1440 pixels. Checked a profile outside the selected game, stale bookmarks, missing profile, network retry and a temporary $25 to $26 rate edit followed by restoration. Invalid row tests passed. Dedicated daylight-saving and delayed-response simulations remain pending.
+- Standard Vitest suite passed 14 tests with one opt-in integration test run separately. Strict TypeScript and Vite build passed.
+
+## 2026-12-17 · Directory verification complete
+
+- BE5. Four card rendering cases passed across the New York spring gap and repeated fall hour, including UTC comparisons.
+- BE6. The request cleanup used by React ignored both a stale result and a stale error after a successful retry. Tests simulate a fetch that ignores cancellation.
+- BE11. Two local PostgreSQL sessions attempted Valorant and Rocket League listings for one temporary coach. The first verified the second was blocked before committing. The second hit listings_coach_id_key. Only Valorant remained before cleanup.
+- `npm test` passed 20 tests with one integration test skipped. `npm run backend:test` passed the SQL checks, race and all five loader tests including local REST. `npm run build` passed strict TypeScript and Vite.
+- These checks used the existing local database. No fresh database reset or browser rerun was performed.

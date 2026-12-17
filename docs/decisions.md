@@ -11,3 +11,7 @@ Accepted for the prototype. Filter by game, group by region preference and award
 - Coaches submit their own listings for RankUp staff approval. Staff control publication. This requires an ownership check and a review queue.
 - Each coach offers one game at launch. A unique coach ID on the listing enforces the limit. Revisit the constraint if multi-game coaching becomes a requirement.
 - Players request a time. The coach accepts or declines before checkout. Acceptance allows payment and successful payment confirms the session. This gives coaches control over their schedules and requires players to track pending requests.
+
+## 2026-12-14 · Directory backend
+
+Use local Supabase PostgreSQL with an anonymous read-only REST view for the pilot. Keep the existing matching algorithm and load the complete published roster to support cross-game saved profiles. Revisit pagination before the REST row limit. Demo rates use USD cents and APAC retains its broad region label.

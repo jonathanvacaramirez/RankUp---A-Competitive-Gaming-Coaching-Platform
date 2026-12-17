@@ -1,0 +1,18 @@
+# RankUp local directory
+
+Start Docker Desktop, run `npm ci` on a fresh checkout, then run these commands from the project root.
+
+```sh
+npm run backend:start
+npm run backend:migrate
+npm run backend:test
+npm run dev
+```
+
+First startup downloads the containers and runs migrations and the development seed. Later starts reuse the local database. Use `npm run backend:stop` to stop it. Run migrations after pulling new database changes. To restore missing sample rows in a local development database, run `docker exec -i supabase_db_gaming_coaching_app psql -U postgres -v ON_ERROR_STOP=1 < supabase/seed.sql`. Existing rows keep their edits. Sample dates eventually expire.
+
+Development reads [published listings](http://127.0.0.1:54321/rest/v1/public_listings?order=display_order.asc,id.asc) from the local REST gateway. This reduced stack excludes Auth and Studio. The integration checks expect the eight original sample rows. The publication checks roll back their changes. The concurrency test commits an unpublished listing for a temporary coach and deletes both records in cleanup.
+
+For a local production preview, build with `VITE_SUPABASE_URL=http://127.0.0.1:54321 npm run build`, then run `npm run preview`. Hosted builds require their own VITE_SUPABASE_URL and the project's VITE_SUPABASE_PUBLISHABLE_KEY. Vite exposes both values to browsers. Keep private keys server-side. Apply migrations only to hosted environments and reserve IDs 1–8 for the demo.
+
+The view reads published records through row-level policies. Keep private details in separate restricted tables. Generate types after schema changes with `npx supabase gen types typescript --local --schema public > src/data/database.types.ts`. The directory loader validates the full response and rejects truncated data before reconciling saved IDs.

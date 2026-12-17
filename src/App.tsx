@@ -1,3 +1,4 @@
+import { InvalidDirectory, requestDirectory } from "./data/loadDirectory";
 import { useEffect, useRef, useState } from "react";
 import {
   Bookmark,
@@ -106,19 +107,29 @@ export default function App() {
   const [saved, setSaved] = useState(readSaved);
   const [savedOnly, setSavedOnly] = useState(false);
   const [directory, setDirectory] = useState<readonly Coach[]>();
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<string>();
   const [hash, setHash] = useState(location.hash);
   const shortlist = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  function load() {
-    setFailed(false);
-    import("./data/directory")
-      .then((module) => setDirectory(module.coaches))
-      .catch(() => setFailed(true));
-  }
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    load();
+    setFailure(undefined);
+    return requestDirectory(
+      (rows) => {
+        setDirectory(rows);
+        const ids = new Set(rows.map((row) => row.id));
+        setSaved((previous) => previous.filter((id) => ids.has(id)));
+      },
+      (error) =>
+        setFailure(
+          error instanceof InvalidDirectory
+            ? "Coach data is incomplete or invalid."
+            : "Couldn't load coaches.",
+        ),
+    );
+  }, [attempt]);
+  useEffect(() => {
     const update = () => setHash(location.hash);
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
@@ -227,9 +238,29 @@ export default function App() {
             onClick={() => setFiltersOpen(!filtersOpen)}
           >
             <span>
-              {search.game} <span aria-hidden="true" style={{color:"var(--blue)"}}>+</span> {search.rank} <span aria-hidden="true" style={{color:"var(--blue)"}}>+</span> {search.goal}
+              {search.game}{" "}
+              <span aria-hidden="true" style={{ color: "var(--blue)" }}>
+                +
+              </span>{" "}
+              {search.rank}{" "}
+              <span aria-hidden="true" style={{ color: "var(--blue)" }}>
+                +
+              </span>{" "}
+              {search.goal}
             </span>
-            <b style={{display:"inline-flex",alignItems:"center",gap:5,border:"1px solid currentColor",borderRadius:5,padding:"8px"}}><SlidersHorizontal aria-hidden="true" size={16} />{filtersOpen ? "Close" : "Filters (5)"}</b>
+            <b
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+                border: "1px solid currentColor",
+                borderRadius: 5,
+                padding: "8px",
+              }}
+            >
+              <SlidersHorizontal aria-hidden="true" size={16} />
+              {filtersOpen ? "Close" : "Filters (5)"}
+            </b>
           </button>
           <form
             id="filters"
@@ -309,6 +340,12 @@ export default function App() {
               Find coaches
             </button>
           </form>
+          {directory && hash.startsWith("#coach/") && !profile && (
+            <p role="status">
+              This coach is unavailable.{" "}
+              <button onClick={closeProfile}>Dismiss</button>
+            </p>
+          )}
           <div className="discovery">
             <section aria-labelledby="results">
               <div className="bar">
@@ -328,13 +365,15 @@ export default function App() {
                 )}
               </div>
               <p className="sample">
-                Sample listings · Next sessions in{" "}
-                {search.zone.replaceAll("_", " ")}
+                {directory?.some((coach) => coach.demo) && "Sample listings · "}
+                Next sessions in {search.zone.replaceAll("_", " ")}
               </p>
-              {failed ? (
+              {failure ? (
                 <p role="alert">
-                  Couldn't load coaches.{" "}
-                  <button onClick={load}>Try again</button>
+                  {failure}{" "}
+                  <button onClick={() => setAttempt((value) => value + 1)}>
+                    Try again
+                  </button>
                 </p>
               ) : !directory ? (
                 <p role="status">Loading coaches…</p>
@@ -367,7 +406,7 @@ export default function App() {
                         onClick={() => setSelectedId(coach.id)}
                       >
                         <span className="thumbnail">
-                          <CoachPortrait id={coach.id} />
+                          <CoachPortrait coach={coach} />
                         </span>
                         <span className="summary">
                           <b>{coach.name}</b>

@@ -51,7 +51,8 @@ export const regions = [
   "SEA - Southeast Asia",
   "EU - Europe",
   "SA - South America",
-  "RU - Russia ",
+  "RU - Russia",
+  "APAC - Asia Pacific",
 ];
 export interface Search {
   game: Game;
@@ -62,6 +63,8 @@ export interface Search {
 }
 
 export interface Coach {
+  readonly demo?: boolean;
+  readonly portrait?: string | null;
   readonly id: number;
   readonly name: string;
   readonly game: Game;

@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { test, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { coaches } from "./data/directory";
 import { CoachListingCard } from "./components/CoachListingCard";
@@ -55,4 +55,28 @@ test("a region without listings still sees every coach for the game", () => {
     coaches.filter((c) => c.game === query.game).length,
   );
   expect(matches([], query)).toEqual([]);
+});
+
+test.each([
+  ["2026-03-08T06:30Z", "1:30 AM EST"],
+  ["2026-03-08T07:30Z", "3:30 AM EDT"],
+  ["2026-11-01T05:30Z", "1:30 AM EDT"],
+  ["2026-11-01T06:30Z", "1:30 AM EST"],
+])("displays the player’s local time across DST at %s", (instant, expected) => {
+  const next = new Date(instant);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Date.UTC(2026, 0, 1));
+  try {
+    const render = (zone: string) =>
+      renderToStaticMarkup(
+        <CoachListingCard
+          coach={{ ...coaches[0]!, next }}
+          search={{ ...query, zone }}
+        />,
+      );
+    expect(render("America/New_York")).toContain(expected);
+    expect(render("UTC")).toContain(`${next.getUTCHours()}:30 AM UTC`);
+    expect(next.getTime()).toBe(Date.parse(instant));
+  } finally {
+    clock.mockRestore();
+  }
 });
