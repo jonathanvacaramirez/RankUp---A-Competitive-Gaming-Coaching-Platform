@@ -48,3 +48,9 @@ The first milestone replaces bundled profiles with persistent listings. The firs
 ### Listing review acceptance (BE10–BE11)
 
 A provisioned coach can submit a first listing, revise it and resubmit after feedback. Only that coach and assigned staff can access the proposal. Concurrent submissions based on the same version produce one winner. Staff can return a revision with feedback or publish it atomically. Old decisions and self-approval fail. Pending edits leave the prior public profile, listing ID and rate intact.
+
+### Scheduling acceptance (BE7)
+
+- A linked coach can add and withdraw future slots for a published listing. The profile and directory read the same available inventory. Display absolute instants in the player's selected zone.
+- A signed-in player requests a slot. Only participants see the request and only its coach can respond. Concurrent acceptance of overlapping sessions yields one hold. Adjacent sessions remain bookable.
+- Show deadlines. Expired holds release inventory without requiring a browser action. Declined and expired requests cannot be accepted. Payment and confirmation remain Step 5.

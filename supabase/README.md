@@ -42,3 +42,9 @@ The account dialog reads public.my_account on open. Future protected operations 
 After assigning the roles above to separate accounts, open Account as a coach. Submit a listing for review. Open Account as staff and choose Approve and publish or enter feedback and choose Return for edits. Refresh the queue for new submissions. Coaches can reopen Account to see feedback and submit changes. Closing the dialog discards unsent edits.
 
 The listing_review view exposes the current proposal to its coach and pending proposals to staff. submit_listing expects an empty previous_id on first submission and the current revision ID thereafter. review_listing accepts only a pending revision ID. Keep the game catalog in the submission function aligned with src/data/coaches.ts.
+
+## Scheduling
+
+Run the migration before testing. Coaches with published listings can add future 60-minute sessions in Account using device-local time. Players see sessions on profiles in the selected search zone. Signed-in players request a time and check Account for the response. The coach can accept or decline there. Open schedules and profile availability refresh every 30 seconds. Reload the directory to see changes made by other users.
+
+The seed imports future demo timestamps into session_slots. The directory derives next_at from available_sessions. Never use the legacy timestamp for booking. Payment is not implemented. Holds expire after 15 minutes or at session start. Reads exclude elapsed holds immediately. Future payment writes must lock the schedule and check both status and deadline.

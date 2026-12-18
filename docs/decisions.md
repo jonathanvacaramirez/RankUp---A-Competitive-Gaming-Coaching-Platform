@@ -23,3 +23,9 @@ Use Supabase Auth for email and password sessions. Every authenticated user has 
 ## 2026-12-18 · Listing review
 
 Keep operator-provisioned coach access from Step 2. Store private revision history separately from the public directory. Serialize submissions per coach and compare the last seen revision. Publish profile and listing together, preserving the listing ID, reviews and availability. Coach onboarding starts with the linked profile. Public self-enrollment is outside this workflow.
+
+## 2026-12-18 · Scheduling
+
+The user chose 60-minute sessions, a 24-hour coach response deadline and a 15-minute payment hold on acceptance. Cap deadlines at session start. Accepting one request declines all overlapping pending requests for that coach. Withdrawing a time declines its pending requests. Accepted sessions cannot be withdrawn. Intervals include their start and exclude their end.
+
+Store absolute instants. Coaches enter device-local time. Show sessions and deadlines in the selected search zone. Reads apply expiry immediately and the next schedule write persists expiry under the listing lock. Checkout must check the deadline independently.

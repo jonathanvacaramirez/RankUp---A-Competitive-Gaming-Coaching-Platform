@@ -23,4 +23,8 @@ insert into private.listings (id, coach_id, published, display_order, game, rank
   (2, '00000000-0000-4000-8000-000000000002', true, 6, 'League of Legends', 'Challenger', array['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Emerald', 'Diamond', 'Master', 'Grandmaster', 'Challenger'], array['Laning', 'Wave control'], 'We’ll review your first ten minutes and practice trading around minion waves and recall timings.', 'EU', 3000, 59, 4.92, date_trunc('day', now()) + interval '41 hours'),
   (3, '00000000-0000-4000-8000-000000000003', true, 7, 'Rocket League', 'SSL', array['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Champion', 'Grand Champion', 'SSL'], array['Aerials', 'Rotation'], 'We’ll look at your boost usage, then use a training pack to practice takeoffs and recoveries.', 'NA', 2000, 34, 4.91, date_trunc('day', now()) + interval '46 hours')
 on conflict (id) do nothing;
+insert into private.session_slots(coach_id, starts_at)
+select l.coach_id,l.next_at from private.listings l join private.coaches c on c.id=l.coach_id
+where c.is_demo and l.next_at > now()
+on conflict (coach_id,starts_at) do nothing;
 commit;

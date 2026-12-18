@@ -789,3 +789,41 @@ dialog.account {
 .review [role="status"] {
   color: var(--blue);
 }
+
+.schedule {
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.schedule h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.schedule p {
+  color: var(--muted);
+  margin: 8px 0;
+}
+.schedule .request {
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.sessionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.schedule button:not(.primary) {
+  color: var(--blue);
+  font-weight: 650;
+  min-height: 44px;
+}
+.schedule [role="status"]:not(:empty) {
+  margin-top: 12px;
+  font-weight: 600;
+}
+.schedule input {
+  min-width: 0;
+}

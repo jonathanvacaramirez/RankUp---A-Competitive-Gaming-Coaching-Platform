@@ -63,3 +63,10 @@ December 14, 2026 · Requirements review against the React prototype. npm test p
 - Headless Chrome passed with a 320px coach window and 1440px staff window. Submitted, returned with feedback, edited, resubmitted and approved a temporary listing. Removed test accounts and listings.
 - 20 standard tests passed. The backend suite ran the opt-in REST test. TypeScript and Vite builds passed. The configured local build warned about a 554 kB minified chunk. No deployment performed.
 - Used AGENTS.md directly because the implementation, review and verification skills remain absent. Account role loading now depends on user ID to avoid clearing edits during token refresh. A timed refresh during editing was not simulated.
+
+## 2026-12-18 · Step 4 scheduling
+
+- Applied the scheduling migration locally and regenerated TypeScript types. The backend suite passed with temporary users and listings. It checked anonymous and unrelated coach denial, duplicate requests, simultaneous acceptance with one winner, overlapping and adjacent intervals, decline, withdrawal, response timeout and hold release. A session ten minutes away capped both deadlines at its start. Expiry tests advanced stored deadlines.
+- Chrome passed at 320px for the coach and 1440px for the player. New York’s missing 02:30 time on March 14, 2027 was rejected. A 01:30 EST session was added, requested and accepted. The player saw the payment deadline.
+- All 20 standard tests passed. The backend suite ran the opt-in REST check. TypeScript and Vite builds passed. The configured build warned about a 559 kB bundle. No deployment or database reset. The project workflow skill files remain absent, so review followed AGENTS.md.
+- Limitations include device-local entry defaulting to the earlier instance of a repeated fall hour, directory refresh across browsers requiring a reload, and no checkout until Step 5.

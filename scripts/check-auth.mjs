@@ -1,3 +1,4 @@
+import { checkSchedule } from "./check-schedule.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -180,6 +181,16 @@ try {
   assert.equal(updated.id, published.id);
   assert.equal(updated.hourly_rate_minor, 3000);
   assert.equal(updated.name, "Updated coach");
+  await checkSchedule({
+    client,
+    sql,
+    otherCoach,
+    reviewer,
+    api,
+    staff,
+    live,
+    listing: published.id,
+  });
   assert.deepEqual(await queue(staff), []);
   console.log(
     "Concurrent submissions, privacy, feedback, stale decisions and publication passed.",

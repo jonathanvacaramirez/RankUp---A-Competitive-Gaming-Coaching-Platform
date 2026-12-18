@@ -1,3 +1,4 @@
+import { AvailableSessions } from "./components/Schedule";
 import { Account } from "./components/Account";
 import { InvalidDirectory, requestDirectory } from "./data/loadDirectory";
 import { useEffect, useRef, useState } from "react";
@@ -228,7 +229,10 @@ export default function App() {
             <Bookmark /> <span>Saved coaches</span>
             {saved.length > 0 && ` (${saved.length})`}
           </button>
-          <Account onPublish={() => setAttempt((value) => value + 1)} />
+          <Account
+            zone={search.zone}
+            onPublish={() => setAttempt((value) => value + 1)}
+          />
         </div>
       </header>
       <main>
@@ -445,6 +449,13 @@ export default function App() {
           <X /> Close profile
         </button>
         {profile && card(profile, true)}
+        {profile && (
+          <AvailableSessions
+            key={profile.id}
+            listing={profile.id}
+            zone={search.zone}
+          />
+        )}
       </dialog>
     </>
   );

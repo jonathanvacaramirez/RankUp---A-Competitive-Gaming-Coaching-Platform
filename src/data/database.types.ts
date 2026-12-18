@@ -98,6 +98,39 @@ export type Database = {
       };
     };
     Functions: {
+      add_session: { Args: { start_time: string }; Returns: string };
+      available_sessions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          listing_id: number;
+          slot_id: string;
+          starts_at: string;
+        }[];
+      };
+      my_requests: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          as_coach: boolean;
+          coach_name: string;
+          deadline: string;
+          ends_at: string;
+          request_id: string;
+          starts_at: string;
+          status: string;
+        }[];
+      };
+      my_schedule: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          slot_id: string;
+          starts_at: string;
+        }[];
+      };
+      request_session: { Args: { slot: string }; Returns: string };
+      respond_session: {
+        Args: { accept: boolean; request: string };
+        Returns: undefined;
+      };
       review_listing: {
         Args: { approve: boolean; note: string; revision_id: string };
         Returns: undefined;
@@ -117,6 +150,7 @@ export type Database = {
         };
         Returns: string;
       };
+      withdraw_session: { Args: { slot: string }; Returns: undefined };
     };
     Enums: {
       [_ in never]: never;

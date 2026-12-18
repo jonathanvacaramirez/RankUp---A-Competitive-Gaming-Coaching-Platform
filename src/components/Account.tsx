@@ -2,9 +2,16 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../data/auth";
 
+import { Schedule } from "./Schedule";
 import { ListingReview } from "./ListingReview";
 
-export function Account({ onPublish }: { onPublish: () => void }) {
+export function Account({
+  onPublish,
+  zone,
+}: {
+  onPublish: () => void;
+  zone: string;
+}) {
   const [coachId, setCoachId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [user, setUser] = useState<User | null>(null);
@@ -131,6 +138,14 @@ export function Account({ onPublish }: { onPublish: () => void }) {
           <>
             <p>{user.email}</p>
             <p className="accountRole">{role}</p>
+            {open && (
+              <Schedule
+                key={user.id}
+                coach={role === "coach"}
+                zone={zone}
+                changed={onPublish}
+              />
+            )}
             {open && (role === "coach" || role === "staff") && (
               <ListingReview
                 key={user.id}
