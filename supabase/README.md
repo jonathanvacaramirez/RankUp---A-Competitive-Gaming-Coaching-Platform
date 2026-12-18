@@ -11,7 +11,7 @@ npm run backend:test
 npm run dev
 ```
 
-First startup downloads the containers and runs migrations and the development seed. Later starts reuse the local database. Use `npm run backend:stop` to stop it. Run migrations after pulling new database changes. To restore missing sample rows in a local development database, run `docker exec -i supabase_db_gaming_coaching_app psql -U postgres -v ON_ERROR_STOP=1 < supabase/seed.sql`. Existing rows keep their edits. Sample dates eventually expire.
+First startup downloads the containers and runs migrations and the development seed. Later starts reuse the local database. Use `npm run backend:stop` to stop it. Run migrations after pulling new database changes. To restore missing sample rows in a local development database, run `docker exec -i supabase_db_gaming_coaching_app psql -U postgres -v ON_ERROR_STOP=1 < supabase/seed.sql`. Existing rows keep their edits. Replay the seed to refresh expired demo times.
 
 Development reads [published listings](http://127.0.0.1:54321/rest/v1/public_listings?order=display_order.asc,id.asc) from the local REST gateway. This stack includes Auth and excludes Studio. Restart older stacks with backend:stop and backend:start before migrating. The integration checks expect the eight original sample rows. The publication checks roll back their changes. The concurrency test commits an unpublished listing for a temporary coach and deletes both records in cleanup.
 
@@ -45,9 +45,9 @@ The listing_review view exposes the current proposal to its coach and pending pr
 
 ## Scheduling
 
-Run the migration before testing. Coaches with published listings can add future 60-minute sessions in Account using device-local time. Players see sessions on profiles in the selected search zone. Signed-in players request a time and check Account for the response. The coach can accept or decline there. Open schedules and profile availability refresh every 30 seconds. Reload the directory to see changes made by other users.
+Run the migration before testing. Coaches with published listings can add future 60-minute sessions in Account using device-local time. Players open the calendar on a coach card to see sessions in the selected search zone. Signed-in players request a time and check Account for the response. The coach can accept or decline there. Open schedules and calendar availability refresh every 30 seconds. Reload the directory to see changes made by other users.
 
-The seed imports future demo timestamps into session_slots. The directory derives next_at from available_sessions. Never use the legacy timestamp for booking. Payment is not implemented. Holds expire after 15 minutes or at session start. Reads exclude elapsed holds immediately. Future payment writes must lock the schedule and check both status and deadline.
+The seed adds a slot for each demo coach on each of the next three UTC dates. Replays skip existing slots, including withdrawn ones. The directory derives next_at from available_sessions. Never use the legacy timestamp for booking. Payment is not implemented. Holds expire after 15 minutes or at session start. Reads exclude elapsed holds immediately. Future payment writes must lock the schedule and check both status and deadline.
 
 ## Step 5 · Local checkout
 

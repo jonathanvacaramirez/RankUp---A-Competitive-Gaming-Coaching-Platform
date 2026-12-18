@@ -11,6 +11,9 @@ test("Coaches have unique IDs", () => {
 test.each(coaches)("Coach card displays correct details for $name", (coach) => {
   const html = renderToStaticMarkup(<CoachListingCard coach={coach} />);
 
+  expect(html).toContain(`View sessions for ${coach.name}`);
+  expect(html).toContain('aria-haspopup="dialog"');
+  expect(html).not.toContain("View profile");
   expect(html).toContain(coach.name);
   expect(html).toContain(coach.game);
   expect(html).toContain(coach.rank);
@@ -79,4 +82,13 @@ test.each([
   } finally {
     clock.mockRestore();
   }
+});
+
+test("calendar remains available with no future session", () => {
+  const html = renderToStaticMarkup(
+    <CoachListingCard coach={{ ...coaches[0]!, next: null }} />,
+  );
+  expect(html).toContain("No upcoming sessions");
+  expect(html).toContain('aria-haspopup="dialog"');
+  expect(html).not.toContain("disabled");
 });

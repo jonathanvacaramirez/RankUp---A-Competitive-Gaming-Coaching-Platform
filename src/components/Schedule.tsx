@@ -25,6 +25,7 @@ export function AvailableSessions({
   zone: string;
 }) {
   const [slots, setSlots] = useState<API["available_sessions"]["Returns"]>();
+  const [loadError, setLoadError] = useState(false);
   const [sent, setSent] = useState<string[]>([]);
   const [signedIn, setSignedIn] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -46,7 +47,9 @@ export function AvailableSessions({
       .order("starts_at")
       .abortSignal(controller.signal)
       .then(({ data }) => {
-        if (!controller.signal.aborted) setSlots(data ?? undefined);
+        if (controller.signal.aborted) return;
+        setLoadError(!data);
+        setSlots(data ?? undefined);
       });
     const timer = setInterval(() => retry((v) => v + 1), 30000);
     return () => {
@@ -67,32 +70,36 @@ export function AvailableSessions({
     );
     retry((v) => v + 1);
   }
-  if (!supabase) return null;
+  if (!supabase) return <p role="alert">Session access isn’t configured.</p>;
   return (
     <section className="schedule">
-      <h3>Available sessions</h3>
       <p>60 minutes · {zone.replaceAll("_", " ")}</p>
-      {!slots ? (
-        <button onClick={() => retry((v) => v + 1)}>Refresh times</button>
+      {loadError ? (
+        <div role="alert">
+          Couldn’t load session times.
+          <button
+            onClick={() => {
+              setLoadError(false);
+              retry((v) => v + 1);
+            }}
+          >
+            Retry
+          </button>
+        </div>
+      ) : !slots ? (
+        <p role="status">Loading session times…</p>
       ) : !slots.length ? (
-        <p>No times available.</p>
+        <p>No upcoming sessions. Check back later.</p>
       ) : (
         <>
-          {signedIn ? (
-            <p>
-              The coach has up to 24 hours to respond. Once accepted, pay within
-              15 minutes or before the start, whichever comes first. Payments
-              are in test mode.
-            </p>
-          ) : (
-            <p>Close this profile and sign in to request a time.</p>
-          )}
+          {!signedIn && <p>Sign in to request a time.</p>}
           {slots.map((s) => (
             <div className="sessionRow" key={s.slot_id}>
               <time dateTime={s.starts_at}>{format(s.starts_at, zone)}</time>
               {signedIn && (
                 <button
                   disabled={busy || sent.includes(s.slot_id)}
+                  aria-label={`${sent.includes(s.slot_id) ? "Requested" : "Request"} ${format(s.starts_at, zone)}`}
                   onClick={() => request(s.slot_id)}
                 >
                   {sent.includes(s.slot_id) ? "Requested" : "Request"}

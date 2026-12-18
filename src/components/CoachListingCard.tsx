@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Bookmark,
   CalendarDays,
   Globe2,
@@ -15,7 +14,6 @@ interface CoachListingCardProps {
   saved?: boolean;
   onOpen?: () => void;
   onSave?: () => void;
-  profile?: boolean;
 }
 
 export function CoachPortrait({ coach }: { coach: Coach }) {
@@ -75,9 +73,8 @@ export function CoachListingCard({
   saved,
   onSave,
   onOpen,
-  profile,
 }: CoachListingCardProps) {
-  const { id, name, rank, region, zone, hourlyRate, review, next } = coach;
+  const { name, rank, region, zone, hourlyRate, review, next } = coach;
   const fit =
     search && coach.game === search.game ? reasons(coach, search) : [];
   const local = new Intl.DateTimeFormat("en-US", {
@@ -123,7 +120,7 @@ export function CoachListingCard({
           <span key={skill}>{skill}</span>
         ))}
       </div>
-      {!profile && <p className="approach">{coach.approach}</p>}
+      <p className="approach">{coach.approach}</p>
       {search && (
         <p className="fit">
           <Sparkles />
@@ -134,47 +131,22 @@ export function CoachListingCard({
             : `Teaches ${coach.levels[0]} to ${coach.levels.at(-1)}`}
         </p>
       )}
-      {profile && (
-        <section>
-          <h4>Coaching approach</h4>
-          {coach.approach}
-          <h4>Player ranks</h4>
-          {coach.levels.join(", ")}
-          <h4>Coach time zone</h4>
-          {zone.replaceAll("_", " ")}
-          <h4>Next session in your time zone</h4>
-        </section>
-      )}
-      <p className="time">
-        <CalendarDays />
-        {next && next.getTime() > Date.now()
-          ? local.format(next)
-          : "No upcoming sessions"}
-      </p>
       <footer>
         <strong>${hourlyRate}/hr</strong>
-        {profile ? (
-          coach.demo && <span>Sample profile</span>
-        ) : (
-          <a
-            aria-label={`View profile for ${name}`}
-            href={`#coach/${id}`}
-            onClick={(event) => {
-              if (
-                !onOpen ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey
-              )
-                return;
-              event.preventDefault();
-              onOpen();
-            }}
-          >
-            View profile <ArrowRight />
-          </a>
-        )}
+        <button
+          type="button"
+          className="calendar"
+          aria-haspopup="dialog"
+          onClick={onOpen}
+        >
+          <CalendarDays aria-hidden="true" />
+          <span>
+            <span className="sr-only">View sessions for {name}. </span>
+            {next && next.getTime() > Date.now()
+              ? local.format(next)
+              : "No upcoming sessions"}
+          </span>
+        </button>
       </footer>
     </article>
   );

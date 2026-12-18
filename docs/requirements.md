@@ -6,7 +6,7 @@ For each request, capture the user goal, constraints, exclusions and observable 
 
 - CD1. Collect game, game-specific rank, goal, region and editable detected time zone.
 - CD2. Show regional matches first, retain international options, explain fit and display comparable evidence and local session times.
-- CD3. Open a profile and restore search context on return. Support small screens, keyboard access and missing data. Booking and checkout follow separately.
+- CD3. Open session times directly from the calendar on the coach card. Show the coach name and bookable times without a second profile. Restore focus and search context on close. Support small screens, keyboard access and missing data. Booking and checkout follow separately.
 - CD4. Present the roster as an esports magazine with strong typographic contrast, monochrome portraits, cobalt actions and responsive filters.
 - CD5. Show a selectable shortlist alongside one coach’s details. On phones, use a scrollable coach switcher and collapsible filters. Keep selection valid through searches and bookmark changes.
 
@@ -36,7 +36,7 @@ The first milestone replaces bundled profiles with persistent listings. The firs
 
 | ID | Acceptance criterion |
 |---|---|
-| BE7 | A player can inspect actual session times from a profile. The next time shown in discovery comes from the same inventory. A player requests a time. Only the assigned coach may accept or decline it. Accepted and confirmed sessions cannot overlap for that coach. |
+| BE7 | A player can inspect actual session times from the calendar. The next time shown in discovery comes from the same inventory. A player requests a time. Only the assigned coach may accept or decline it. Accepted and confirmed sessions cannot overlap for that coach. |
 | BE8 | Only the requesting player can start checkout for a coach-accepted, unexpired request. The server calculates the price from the listing and duration. The checkout shows the coach, time, duration, currency and total. A price change requires renewed agreement. |
 | BE9 | Only a verified successful payment for the expected booking, amount and currency confirms the reservation. Retries and duplicate notifications create one confirmation. Failed or expired payments release the reservation. Players can retrieve only their own booking records. |
 
@@ -51,10 +51,15 @@ A provisioned coach can submit a first listing, revise it and resubmit after fee
 
 ### Scheduling acceptance (BE7)
 
-- A linked coach can add and withdraw future slots for a published listing. The profile and directory read the same available inventory. Display absolute instants in the player's selected zone.
+- A linked coach can add and withdraw future slots for a published listing. The calendar and directory read the same available inventory. Display absolute instants in the player's selected zone.
 - A signed-in player requests a slot. Only participants see the request and only its coach can respond. Concurrent acceptance of overlapping sessions yields one hold. Adjacent sessions remain bookable.
 - Show deadlines. Expired holds release inventory without requiring a browser action. Declined and expired requests cannot be accepted. Payment and confirmation remain Step 5.
 
 ### Checkout acceptance (BE8–BE9)
 
 Only the player holding a valid accepted request can review the server quote and agree to its total. Snapshot the coach, listing, time, duration, currency and rate at agreement. Reject stale or altered quotes. Deduplicate retries and provider events. Confirm once after verified payment, release failed holds, and reconcile late success without replacing a newer reservation. Keep payment history private to the player.
+
+
+### Issue #2 · Demo availability
+
+The local seed supplies three future sessions per demo coach on a fresh database. Replaying on the same UTC date preserves existing and withdrawn slots without duplicates. Replaying after dates expire adds fresh times. The calendar remains accessible when no slots are available.

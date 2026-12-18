@@ -226,9 +226,6 @@ form {
   max-width: 65ch;
   margin-bottom: 16px;
 }
-#spotlight .time {
-  margin-top: 14px;
-}
 #spotlight footer {
   margin-top: 24px;
 }
@@ -425,9 +422,6 @@ h3 {
   color: #1433c8;
   font-weight: 600;
 }
-.time {
-  margin-top: 8px;
-}
 footer {
   border-top: 1px solid var(--line);
   padding-top: 15px;
@@ -437,12 +431,57 @@ strong {
   font-size: 23px;
   letter-spacing: -0.035em;
 }
-a {
-  padding: 0 19px;
-  font-size: 15px;
+.card footer {
+  flex-wrap: wrap;
 }
-a svg {
-  transform: rotate(-40deg);
+.calendar {
+  min-height: 46px;
+  padding: 10px 14px;
+  background: var(--blue);
+  color: white;
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 5px;
+  justify-content: center;
+}
+.calendar:hover {
+  background: #0927c7;
+  color: white;
+}
+.sessionHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+.sessionHeading .close {
+  flex: 0 0 44px;
+  justify-content: center;
+}
+.sessionDialog h2 {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.sessionDialog .sessionRow {
+  border-top: 1px solid var(--line);
+  padding-block: 8px;
+}
+.sessionDialog .schedule {
+  padding-bottom: 0;
+}
+.sessionDialog .schedule p:first-child {
+  margin-top: 0;
+}
+.sessionDialog .schedule button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+@media (max-width: 480px) {
+  .calendar {
+    width: 100%;
+  }
 }
 dialog {
   border: 0;

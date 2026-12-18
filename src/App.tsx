@@ -144,12 +144,12 @@ export default function App() {
     }
   }, [saved]);
 
-  const profile = directory?.find((c) => hash === `#coach/${c.id}`);
+  const sessionCoach = directory?.find((c) => hash === `#coach/${c.id}`);
   useEffect(() => {
-    if (profile) dialog.current?.showModal();
+    if (sessionCoach) dialog.current?.showModal();
     else dialog.current?.close();
-  }, [profile]);
-  function closeProfile() {
+  }, [sessionCoach]);
+  function closeSessions() {
     if (history.state?.fromDiscovery) {
       history.back();
       return;
@@ -176,14 +176,13 @@ export default function App() {
     if (row.bottom > bounds.bottom)
       list.scrollTop += row.bottom - bounds.bottom;
   }, [selected, search, savedOnly]);
-  function card(coach: Coach, full = false) {
+  function card(coach: Coach) {
     const active = saved.includes(coach.id);
     return (
       <CoachListingCard
         key={coach.id}
         coach={coach}
         saved={active}
-        profile={full}
         search={search}
         onOpen={() => {
           const address = `#coach/${coach.id}`;
@@ -347,10 +346,10 @@ export default function App() {
               Find coaches
             </button>
           </form>
-          {directory && hash.startsWith("#coach/") && !profile && (
+          {directory && hash.startsWith("#coach/") && !sessionCoach && (
             <p role="status">
               This coach is unavailable.{" "}
-              <button onClick={closeProfile}>Dismiss</button>
+              <button onClick={closeSessions}>Dismiss</button>
             </p>
           )}
           <div className="discovery">
@@ -442,17 +441,20 @@ export default function App() {
       </main>
       <dialog
         ref={dialog}
-        aria-label={profile?.name + " coach profile"}
-        onCancel={closeProfile}
+        className="sessionDialog"
+        aria-labelledby="session-title"
+        onCancel={closeSessions}
       >
-        <button className="close" onClick={closeProfile}>
-          <X /> Close profile
-        </button>
-        {profile && card(profile, true)}
-        {profile && (
+        <div className="sessionHeading">
+          <h2 id="session-title">Sessions with {sessionCoach?.name}</h2>
+          <button className="close" aria-label="Close" onClick={closeSessions}>
+            <X aria-hidden="true" />
+          </button>
+        </div>
+        {sessionCoach && (
           <AvailableSessions
-            key={profile.id}
-            listing={profile.id}
+            key={sessionCoach.id}
+            listing={sessionCoach.id}
             zone={search.zone}
           />
         )}

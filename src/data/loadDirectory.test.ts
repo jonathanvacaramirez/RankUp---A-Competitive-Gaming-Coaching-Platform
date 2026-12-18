@@ -1,5 +1,9 @@
 import { vi, expect, test } from "vitest";
-import { requestDirectory, parseDirectory, loadDirectory } from "./loadDirectory";
+import {
+  requestDirectory,
+  parseDirectory,
+  loadDirectory,
+} from "./loadDirectory";
 import { coaches } from "./directory";
 import { matches } from "./coaches";
 
@@ -53,10 +57,19 @@ test.runIf(process.env.RANKUP_LOCAL_TEST === "1")(
   async () => {
     const directory = await loadDirectory(AbortSignal.timeout(5000));
     expect(directory.map((c) => c.id)).toEqual(coaches.map((c) => c.id));
+    const responseTimes = await fetch(
+      "http://127.0.0.1:54321/rest/v1/rpc/available_sessions?order=starts_at.asc",
+    );
+    expect(responseTimes.ok).toBe(true);
+    const slots: { listing_id: number; starts_at: string }[] =
+      await responseTimes.json();
     for (const [index, coach] of coaches.entries()) {
       const { next, ...fields } = coach;
       expect(directory[index]).toMatchObject({ ...fields, demo: true });
-      if (!next) expect(directory[index]?.next).toBeNull();
+      const earliest = slots.find((s) => s.listing_id === coach.id);
+      expect(directory[index]?.next).toEqual(
+        earliest ? new Date(earliest.starts_at) : null,
+      );
     }
     expect(
       matches(directory, {
@@ -82,31 +95,42 @@ test.runIf(process.env.RANKUP_LOCAL_TEST === "1")(
   },
 );
 
-test.each(["success", "failure"])("ignores a late %s after retry", async (result) => {
-  const response = (name: string) =>
-    new Response(JSON.stringify([{ ...row, name }]), {
-      headers: { "Content-Range": "0-0/1" },
+test.each(["success", "failure"])(
+  "ignores a late %s after retry",
+  async (result) => {
+    const response = (name: string) =>
+      new Response(JSON.stringify([{ ...row, name }]), {
+        headers: { "Content-Range": "0-0/1" },
+      });
+    let finish!: (value: Response) => void;
+    // Simulate a transport that completes despite cancellation.
+    const delayed = new Promise<Response>((resolve) => {
+      finish = resolve;
     });
-  let finish!: (value: Response) => void;
-  // Simulate a transport that completes despite cancellation.
-  const delayed = new Promise<Response>((resolve) => { finish = resolve; });
-  const fetchMock = vi.fn().mockReturnValueOnce(delayed)
-    .mockResolvedValueOnce(response("Current"));
-  vi.stubGlobal("fetch", fetchMock);
-  const success = vi.fn();
-  const failure = vi.fn();
-  try {
-    const cancel = requestDirectory(success, failure);
-    cancel();
-    expect(fetchMock.mock.calls[0]?.[1].signal.aborted).toBe(true);
-    requestDirectory(success, failure);
-    await vi.waitFor(() => expect(success).toHaveBeenCalledTimes(1));
-    finish(result === "success" ? response("Old") : new Response(null, { status: 500 }));
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(success).toHaveBeenCalledTimes(1);
-    expect(success.mock.calls[0]?.[0][0].name).toBe("Current");
-    expect(failure).not.toHaveBeenCalled();
-  } finally {
-    vi.unstubAllGlobals();
-  }
-});
+    const fetchMock = vi
+      .fn()
+      .mockReturnValueOnce(delayed)
+      .mockResolvedValueOnce(response("Current"));
+    vi.stubGlobal("fetch", fetchMock);
+    const success = vi.fn();
+    const failure = vi.fn();
+    try {
+      const cancel = requestDirectory(success, failure);
+      cancel();
+      expect(fetchMock.mock.calls[0]?.[1].signal.aborted).toBe(true);
+      requestDirectory(success, failure);
+      await vi.waitFor(() => expect(success).toHaveBeenCalledTimes(1));
+      finish(
+        result === "success"
+          ? response("Old")
+          : new Response(null, { status: 500 }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(success).toHaveBeenCalledTimes(1);
+      expect(success.mock.calls[0]?.[0][0].name).toBe("Current");
+      expect(failure).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);
