@@ -12,6 +12,15 @@ export type Database = {
       [_ in never]: never;
     };
     Views: {
+      my_account: {
+        Row: {
+          coach_id: string | null;
+          role: string | null;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
       public_listings: {
         Row: {
           approach: string;

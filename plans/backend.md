@@ -1,6 +1,8 @@
 # RankUp backend plan
 
-The read-only directory runs on local Supabase through Docker. The schema, seed, public view and React loader are implemented. The directory checkpoint passed on December 17, 2026. Listing review is the next implementation milestone.
+After verifying each step, update this plan and commit the step’s code, tests and documentation together.
+
+The read-only directory runs on local Supabase through Docker. The schema, seed, public view and React loader are implemented. The directory checkpoint passed on December 17, 2026. Account access passed local verification on December 18, 2026. Coach onboarding and listing review are next.
 
 ## What the page already does
 
@@ -33,13 +35,12 @@ Treat JSON as unknown until runtime validation succeeds. Generate database types
 
 Run `npm test` and `npm run backend:test` with local Supabase running. See the [verification report](../reports/verification.md).
 
-## Implementation order · Steps 1–3 complete
+## Implementation order
 
-1. **Catalog and identities (BE2–BE3).** Define region codes and game-specific values. Create coach profiles and listings with a unique constraint on coach_id (BE11), one required game per listing, positive rates, publication status and a stable sort key. Seed a clean local database twice and compare IDs, count and order.
-2. **Public access (BE1).** Limit anonymous access to published fields. Enforce permissions on the underlying tables as well as the view. Test reading drafts, requesting private columns and writing with a browser credential. Keep privileged credentials server-side.
-3. **React integration (BE3–BE6).** Use the validated REST loader. Run the existing matching tests against the mapped fixtures. Test direct links outside the current game, missing data, retry and out-of-order responses. Edit one rate and reload without rebuilding.
-4. **Listing review (BE10–BE11).** Authenticate coaches and staff. Derive the submitting coach from the signed-in account. Store proposed revisions separately from public data. Staff approve a specific revision or return it for edits. Publish only the approved revision in a transaction. Reject stale approvals. Test ownership, self-approval attempts and concurrent submissions.
-5. **Scheduling (BE7).** A player requests a published time. Store the player, coach, interval and pending status. Only that coach can move it to declined or awaiting payment. Recheck availability on acceptance and reject conflicts. The [hold policy](../reports/decisions-needed.md) is provisional. Use UTC instants and enforce non-overlap per coach in the database, including active holds. Race two players for the same interval and allow adjacent sessions. Test a daylight-saving transition.
-6. **Checkout (BE8–BE9).** Verify the player owns the request and its state is awaiting payment within the deadline. Reject direct checkout attempts on pending, declined or expired requests. Snapshot the agreed listing and amount on the booking. Confirm only after verified payment. Associate payment attempts with an idempotency key and process provider events once by event ID. Reconcile late success after expiry without displacing another booking. Test price tampering, duplicate events, failures, expiry and access from another player.
+1. **Directory (BE1–BE6, BE11) · Complete.** Catalog, public access, React integration and the verification checks above.
+2. **Account access (BE12–BE13) · Complete locally.** Email signup, login, session restoration, refresh and sign-out use Supabase Auth. PostgreSQL exposes only the caller’s assignment. See [local setup and role grants](../supabase/README.md).
+3. **Listing review (BE10–BE11).** Use the account assignments to authorize coach and staff actions. Derive the submitting coach from the signed-in account. Store proposed revisions separately from public data. Staff approve a specific revision or return it for edits. Publish only the approved revision in a transaction. Reject stale approvals. Test ownership, self-approval attempts and concurrent submissions.
+4. **Scheduling (BE7).** A player requests a published time. Store the player, coach, interval and pending status. Only that coach can move it to declined or awaiting payment. Recheck availability on acceptance and reject conflicts. The [hold policy](../reports/decisions-needed.md) is provisional. Use UTC instants and enforce non-overlap per coach in the database, including active holds. Race two players for the same interval and allow adjacent sessions. Test a daylight-saving transition.
+5. **Checkout (BE8–BE9).** Verify the player owns the request and its state is awaiting payment within the deadline. Reject direct checkout attempts on pending, declined or expired requests. Snapshot the agreed listing and amount on the booking. Confirm only after verified payment. Associate payment attempts with an idempotency key and process provider events once by event ID. Reconcile late success after expiry without displacing another booking. Test price tampering, duplicate events, failures, expiry and access from another player.
 
 The first development checkpoint covers a local database read through the browser with the same eight listings, passing matching tests and demonstrable publication controls. See [open decisions](../reports/decisions-needed.md) before implementing writes.

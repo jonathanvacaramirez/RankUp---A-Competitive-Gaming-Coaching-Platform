@@ -39,3 +39,8 @@ The first milestone replaces bundled profiles with persistent listings. The firs
 | BE7 | A player can inspect actual session times from a profile. The next time shown in discovery comes from the same inventory. A player requests a time. Only the assigned coach may accept or decline it. Accepted and confirmed sessions cannot overlap for that coach. |
 | BE8 | Only the requesting player can start checkout for a coach-accepted, unexpired request. The server calculates the price from the listing and duration. The checkout shows the coach, time, duration, currency and total. A price change requires renewed agreement. |
 | BE9 | Only a verified successful payment for the expected booking, amount and currency confirms the reservation. Retries and duplicate notifications create one confirmation. Failed or expired payments release the reservation. Players can retrieve only their own booking records. |
+
+## Account access
+
+- BE12. Guests can browse and keep local bookmarks. Players can register with email and password, sign in, restore and refresh a session, and sign out.
+- BE13. New users are players. Only trusted database operations can grant coach or staff access. A coach account maps to one coach. Users can read only their own assignment and cannot change it through metadata or the API.

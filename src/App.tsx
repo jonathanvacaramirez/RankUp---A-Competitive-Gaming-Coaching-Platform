@@ -1,3 +1,4 @@
+import { Account } from "./components/Account";
 import { InvalidDirectory, requestDirectory } from "./data/loadDirectory";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -224,8 +225,10 @@ export default function App() {
             aria-pressed={savedOnly}
             onClick={() => setSavedOnly(!savedOnly)}
           >
-            <Bookmark /> Saved coaches{saved.length > 0 && ` (${saved.length})`}
+            <Bookmark /> <span>Saved coaches</span>
+            {saved.length > 0 && ` (${saved.length})`}
           </button>
+          <Account />
         </div>
       </header>
       <main>

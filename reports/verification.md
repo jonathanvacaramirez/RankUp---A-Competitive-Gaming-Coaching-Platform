@@ -49,3 +49,10 @@ December 14, 2026 · Requirements review against the React prototype. npm test p
 - BE11. Two local PostgreSQL sessions attempted Valorant and Rocket League listings for one temporary coach. The first verified the second was blocked before committing. The second hit listings_coach_id_key. Only Valorant remained before cleanup.
 - `npm test` passed 20 tests with one integration test skipped. `npm run backend:test` passed the SQL checks, race and all five loader tests including local REST. `npm run build` passed strict TypeScript and Vite.
 - These checks used the existing local database. No fresh database reset or browser rerun was performed.
+
+## 2026-12-18 · Account access
+
+- BE12. Headless Chrome registered a temporary user at 320px, restored the session after reload and signed out. Login and sign-out passed at 1440px. The local SDK test also refreshed a session.
+- BE13. Local checks denied anonymous account reads and role edits, ignored a staff claim in signup metadata, hid another user's assignment and verified coach, staff and revoked access without a new login.
+- The 20 standard tests, backend suite including five loader tests, and build passed. TypeScript still checks application code strictly. skipLibCheck bypasses declaration checks due to conflicting WebAuthn types in Supabase Auth and the DOM library.
+- Local email confirmation was disabled. Hosted confirmation and delivery remain unverified. The implementation, review and verification skill files were absent, so review followed AGENTS.md directly.

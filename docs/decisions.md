@@ -15,3 +15,7 @@ Accepted for the prototype. Filter by game, group by region preference and award
 ## 2026-12-14 · Directory backend
 
 Use local Supabase PostgreSQL with an anonymous read-only REST view for the pilot. Keep the existing matching algorithm and load the complete published roster to support cross-game saved profiles. Revisit pagination before the REST row limit. Demo rates use USD cents and APAC retains its broad region label.
+
+## 2026-12-18 · Account access
+
+Use Supabase Auth for email and password sessions. Every authenticated user has player access. A private assignment adds coach or staff permissions. An operator links a coach to an existing profile or grants staff access. Keep assignments out of editable metadata and read them from PostgreSQL so revocation does not wait for token refresh. Guest bookmarks remain browser-local.

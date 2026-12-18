@@ -661,3 +661,63 @@ body:has(dialog[open]) {
     font-size: 12px;
   }
 }
+
+header .saved {
+  margin-left: auto;
+}
+.accountTrigger {
+  font-weight: 700;
+  min-height: 44px;
+  margin-left: 12px;
+  color: var(--blue);
+}
+.accountTrigger:hover {
+  text-decoration: underline;
+}
+dialog.account {
+  width: min(400px, 94vw);
+  overflow-wrap: anywhere;
+}
+.account form {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 16px 0 0;
+}
+.account input {
+  width: 100%;
+  margin-top: 6px;
+  height: 46px;
+  border: 1px solid #abb0ba;
+  padding: 0 12px;
+  font:
+    400 16px "Inter Variable",
+    sans-serif;
+  border-radius: 5px;
+  caret-color: var(--blue);
+}
+.account p {
+  margin: 14px 0;
+}
+.accountRole::first-letter {
+  text-transform: uppercase;
+}
+.account button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (max-width: 480px) {
+  .saved span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+  .saved {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .accountTrigger {
+    margin-left: 0;
+    font-size: 14px;
+  }
+}
