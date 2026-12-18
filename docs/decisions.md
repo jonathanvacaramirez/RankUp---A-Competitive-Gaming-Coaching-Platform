@@ -35,3 +35,7 @@ Store absolute instants. Coaches enter device-local time. Show sessions and dead
 The user selected Stripe test mode plus a local simulator and automatic full refunds for late payments. Run a separate loopback Node process. It validates the bearer token against local Supabase and keeps privileged database calls out of the browser. Use one attempt per accepted request. Lock the price when the player agrees to the latest server quote. All pilot sessions last one hour, so the USD total in cents equals the hourly rate.
 
 Only the payment service can reconcile a verified event against the stored session, booking, amount and currency. A redirect cannot confirm a booking. A failed payment releases the slot. A payment arriving after release enters refund_pending. Retry the full refund with the same payment-specific idempotency key. Never reinstate that reservation.
+
+## 2026-12-18 · Local test identities
+
+Use a separate loopback-only Vite configuration for role testing. Provision marked local Supabase users with random passwords and sign in through one-time tokens. Keep the administrative client server-side and bind the endpoint to four verified fixture identities. Use the existing role checks and leave applicant access unchanged for the application workflow.

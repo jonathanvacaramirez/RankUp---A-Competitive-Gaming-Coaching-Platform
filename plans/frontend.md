@@ -2,6 +2,16 @@
 
 When relevant, map the user journey and loading, empty, error and success states. Include keyboard navigation, narrow screens and a reproducible interaction demo.
 
+## Coach onboarding and dashboards
+
+Each step ends with verification, an update to this plan and a dedicated commit on `frontend-features`.
+
+1. **Local test accounts and switcher · Complete locally.** Seed player, applicant, coach and staff identities. Link the coach to Legend. Switch real Supabase sessions from Sign in or Account in an opt-in local development server. Verified role boundaries, refresh, safe replay and exclusion from ordinary builds. See the [testing instructions](../supabase/README.md#local-test-accounts).
+2. **Coach application · Planned.** Add Become a coach in Account and a CoachApplication form. Collect display name, game, rank, experience, region, time zone, approach, rate and optional supporting links. Keep applicants at player access. Show submission status, feedback and resubmission. Check ownership and prevent duplicate pending applications.
+3. **Staff application review · Planned.** Let staff approve or return a specific application with feedback. Approval creates the linked profile and grants coach access atomically. Reuse listing validation and keep unapproved content private. Test self-approval, stale submissions and repeated decisions.
+4. **Coach dashboard · Planned.** Move coach workflows from Account to a dedicated CoachDashboard. Summarize upcoming sessions and requests. Reuse listing editing, availability, decisions and booking history. Reserve earnings reporting for verified payment and payout data.
+5. **Staff dashboard · Planned.** Bring application review and listing revisions into StaffDashboard. Include pending queues, detail, approval, feedback and conflict recovery. Verify that players and coaches cannot access staff records.
+
 ## [Issue #2](https://github.com/jonathanvacaramirez/RankUp---A-Competitive-Gaming-Coaching-Platform/issues/2) · Open session times from the calendar
 
 Status — implemented and verified locally. The calendar opens session times directly. The old profile dialog duplicated the coach card and the previous seed left all eight coaches without future times. See the [verification report](../reports/verification.md).

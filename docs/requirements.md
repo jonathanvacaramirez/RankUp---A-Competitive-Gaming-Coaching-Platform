@@ -63,3 +63,7 @@ Only the player holding a valid accepted request can review the server quote and
 ### Issue #2 · Demo availability
 
 The local seed supplies three future sessions per demo coach on a fresh database. Replaying on the same UTC date preserves existing and withdrawn slots without duplicates. Replaying after dates expire adds fresh times. The calendar remains accessible when no slots are available.
+
+### Frontend Step 1 · Local role testing
+
+An opt-in development server provisions four reusable local identities. Player and applicant initially have player access. Coach manages the existing Legend demo profile. Staff sees listing review. Switching changes the actual authenticated user and refreshes all account data without granting roles in React. Preserve existing unrelated accounts and assignments. Ordinary development and production builds exclude the switcher and login endpoint.

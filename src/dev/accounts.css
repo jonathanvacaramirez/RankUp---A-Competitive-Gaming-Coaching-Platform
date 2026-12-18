@@ -1,0 +1,40 @@
+.testAccounts {
+  margin: 16px 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.testAccounts legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.testAccounts > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.testAccounts button {
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.testAccounts button:hover {
+  border-color: var(--blue);
+}
+.account .testAccounts button[aria-pressed="true"] {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+  opacity: 1;
+  cursor: default;
+}
+.testAccounts small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}

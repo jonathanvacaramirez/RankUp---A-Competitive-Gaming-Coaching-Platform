@@ -66,3 +66,18 @@ After migrating, run `npm run payments` in a separate terminal alongside `npm ru
 4. To resume simulation, set PAYMENT_MODE to simulator and restart the payment process.
 
 The server checks the [webhook signature](https://docs.stripe.com/webhooks/signature) over the raw body. It uses [idempotency keys](https://docs.stripe.com/api/idempotent_requests) for hosted sessions and [refunds](https://docs.stripe.com/api/refunds/create). If a refund request fails, redeliver the original signed event after resolving the error. Review unresolved refund_pending records in the sandbox. No live keys, payouts or production deployment are supported.
+
+## Local test accounts
+
+With local Supabase running and the development publishable key configured, run `npm run dev:accounts` and open [the test app](http://127.0.0.1:5174/). Use this exact address. The ordinary dev server can stay open separately. Choose **Sign in** or **Account**, then select a local test account. No password is required.
+
+| Button | Email | What to check |
+|---|---|---|
+| Player | player@example.com | Request a time on Legend’s calendar, then check Account. |
+| Applicant | applicant@example.com | Independent player account reserved for the Step 2 application form. |
+| Coach · Legend | coach@example.com | Open Account to see incoming requests, accept or decline, manage availability and edit the listing. |
+| Staff | staff@example.com | Review submitted listing revisions. The queue starts empty until a coach submits changes. |
+
+Try Player → Coach → Player to follow one request. Use separate browser profiles for simultaneous views. Switching sessions discards unsaved edits. Saved coaches are shared within the browser. Changes persist in your local database, including approved listings, so approval can change the original fixture values expected by directory tests.
+
+Startup creates missing test identities and reuses marked accounts. Existing unmarked email addresses and conflicting coach assignments prevent setup. The server only accepts same-origin requests from the local machine. Anyone using this local test app can act as these accounts. Do not expose it through a tunnel. Stop it with Ctrl+C. The ordinary dev command and production build omit the switcher.

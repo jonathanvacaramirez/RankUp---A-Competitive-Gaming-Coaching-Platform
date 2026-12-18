@@ -6,6 +6,7 @@
   "description": "A competitive gaming coaching platform",
   "scripts": {
     "dev": "vite --open",
+    "dev:accounts": "vite --config vite.accounts.config.ts --bypass-lock",
     "payments": "node --env-file-if-exists=.env.payments.local server/start.mjs",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --open",

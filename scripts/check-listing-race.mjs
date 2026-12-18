@@ -5,8 +5,15 @@ import { once } from "node:events";
 import { createInterface } from "node:readline";
 
 const args = [
-  "exec", "-i", "supabase_db_gaming_coaching_app",
-  "psql", "-XqAt", "-U", "postgres", "-v", "ON_ERROR_STOP=1",
+  "exec",
+  "-i",
+  "supabase_db_gaming_coaching_app",
+  "psql",
+  "-XqAt",
+  "-U",
+  "postgres",
+  "-v",
+  "ON_ERROR_STOP=1",
 ];
 const sql = (input) =>
   execFileSync("docker", args, { input, encoding: "utf8" }).trim();
@@ -17,7 +24,9 @@ const insert = (game) => `
   values ('${coach}', '${game}', 'Gold', '{Gold}', '{Practice}', 'Test', 'NA', 100);
 `;
 
-sql(`insert into private.coaches (id, name, zone) values ('${coach}', 'Race test', 'UTC');`);
+sql(
+  `insert into private.coaches (id, name, zone) values ('${coach}', 'Race test', 'UTC');`,
+);
 try {
   const first = spawn("docker", args, { stdio: ["pipe", "pipe", "inherit"] });
   const closed = once(first, "close");
@@ -57,7 +66,10 @@ try {
     `);
   }
   assert.equal((await closed)[0], 0);
-  assert.equal(sql(`select game from private.listings where coach_id = '${coach}';`), "Valorant");
+  assert.equal(
+    sql(`select game from private.listings where coach_id = '${coach}';`),
+    "Valorant",
+  );
 } finally {
   sql(`begin;
     delete from private.listings where coach_id = '${coach}';

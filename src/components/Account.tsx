@@ -1,9 +1,21 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../data/auth";
 
 import { Schedule } from "./Schedule";
 import { ListingReview } from "./ListingReview";
+
+const AccountSwitcher =
+  import.meta.env.DEV && import.meta.env.VITE_TEST_ACCOUNTS === true
+    ? lazy(() => import("../dev/AccountSwitcher"))
+    : null;
 
 export function Account({
   onPublish,
@@ -19,6 +31,7 @@ export function Account({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [role, setRole] = useState("");
+  const [roleOwner, setRoleOwner] = useState<string>();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -57,6 +70,7 @@ export function Account({
       .single()
       .then(({ data }) => {
         if (controller.signal.aborted) return;
+        setRoleOwner(userId);
         setCoachId(data?.coach_id ?? null);
         setRole(data?.role ?? "Access unavailable. Reopen to retry.");
       });
@@ -147,28 +161,37 @@ export function Account({
           Close
         </button>
         <h2 id="account-title">{title}</h2>
+        {AccountSwitcher && open && (
+          <Suspense fallback={<p>Loading test accounts…</p>}>
+            <AccountSwitcher email={user?.email} busy={busy} onBusy={setBusy} />
+          </Suspense>
+        )}
         {!supabase ? (
           <p>Account access isn’t configured. You can still browse coaches.</p>
         ) : user ? (
           <>
             <p>{user.email}</p>
-            <p className="accountRole">{role}</p>
+            <p className="accountRole">
+              {roleOwner === user.id ? role : "Checking access…"}
+            </p>
             {open && (
               <Schedule
-                key={user.id}
-                coach={role === "coach"}
+                key={`schedule-${user.id}`}
+                coach={roleOwner === user.id && role === "coach"}
                 zone={zone}
                 changed={onPublish}
               />
             )}
-            {open && (role === "coach" || role === "staff") && (
-              <ListingReview
-                key={user.id}
-                role={role}
-                coachId={coachId}
-                onPublish={onPublish}
-              />
-            )}
+            {open &&
+              roleOwner === user.id &&
+              (role === "coach" || role === "staff") && (
+                <ListingReview
+                  key={`listing-${user.id}`}
+                  role={role}
+                  coachId={coachId}
+                  onPublish={onPublish}
+                />
+              )}
             <button className="primary" disabled={busy} onClick={signOut}>
               Sign out
             </button>
