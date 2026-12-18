@@ -39,3 +39,22 @@ The first milestone replaces bundled profiles with persistent listings. The firs
 | BE7 | A player can inspect actual session times from a profile. The next time shown in discovery comes from the same inventory. A player requests a time. Only the assigned coach may accept or decline it. Accepted and confirmed sessions cannot overlap for that coach. |
 | BE8 | Only the requesting player can start checkout for a coach-accepted, unexpired request. The server calculates the price from the listing and duration. The checkout shows the coach, time, duration, currency and total. A price change requires renewed agreement. |
 | BE9 | Only a verified successful payment for the expected booking, amount and currency confirms the reservation. Retries and duplicate notifications create one confirmation. Failed or expired payments release the reservation. Players can retrieve only their own booking records. |
+
+## Account access
+
+- BE12. Guests can browse and keep local bookmarks. Players can register with email and password, sign in, restore and refresh a session, and sign out.
+- BE13. New users are players. Only trusted database operations can grant coach or staff access. A coach account maps to one coach. Users can read only their own assignment and cannot change it through metadata or the API.
+
+### Listing review acceptance (BE10–BE11)
+
+A provisioned coach can submit a first listing, revise it and resubmit after feedback. Only that coach and assigned staff can access the proposal. Concurrent submissions based on the same version produce one winner. Staff can return a revision with feedback or publish it atomically. Old decisions and self-approval fail. Pending edits leave the prior public profile, listing ID and rate intact.
+
+### Scheduling acceptance (BE7)
+
+- A linked coach can add and withdraw future slots for a published listing. The profile and directory read the same available inventory. Display absolute instants in the player's selected zone.
+- A signed-in player requests a slot. Only participants see the request and only its coach can respond. Concurrent acceptance of overlapping sessions yields one hold. Adjacent sessions remain bookable.
+- Show deadlines. Expired holds release inventory without requiring a browser action. Declined and expired requests cannot be accepted. Payment and confirmation remain Step 5.
+
+### Checkout acceptance (BE8–BE9)
+
+Only the player holding a valid accepted request can review the server quote and agree to its total. Snapshot the coach, listing, time, duration, currency and rate at agreement. Reject stale or altered quotes. Deduplicate retries and provider events. Confirm once after verified payment, release failed holds, and reconcile late success without replacing a newer reservation. Keep payment history private to the player.

@@ -661,3 +661,184 @@ body:has(dialog[open]) {
     font-size: 12px;
   }
 }
+
+header .saved {
+  margin-left: auto;
+}
+.accountTrigger {
+  font-weight: 700;
+  min-height: 44px;
+  margin-left: 12px;
+  color: var(--blue);
+}
+.accountTrigger:hover {
+  text-decoration: underline;
+}
+dialog.account {
+  width: min(400px, 94vw);
+  overflow-wrap: anywhere;
+}
+.account form {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 16px 0 0;
+}
+.account input {
+  width: 100%;
+  margin-top: 6px;
+  height: 46px;
+  border: 1px solid #abb0ba;
+  padding: 0 12px;
+  font:
+    400 16px "Inter Variable",
+    sans-serif;
+  border-radius: 5px;
+  caret-color: var(--blue);
+}
+.account p {
+  margin: 14px 0;
+}
+.accountRole::first-letter {
+  text-transform: uppercase;
+}
+.account button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (max-width: 480px) {
+  .saved span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+  .saved {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .accountTrigger {
+    margin-left: 0;
+    font-size: 14px;
+  }
+}
+
+.account:has(.review) {
+  width: min(540px, 94vw);
+}
+.review {
+  border-block: 1px solid var(--line);
+  padding-block: 16px;
+  margin-bottom: 16px;
+}
+.review h3 {
+  margin: 0;
+}
+.review form {
+  padding-bottom: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.review form + form {
+  border-top: 2px solid var(--ink);
+}
+.review select {
+  padding-inline: 10px;
+  margin-top: 6px;
+}
+.review textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  font:
+    400 16px/1.5 "Inter Variable",
+    sans-serif;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #abb0ba;
+  border-radius: 5px;
+  resize: vertical;
+}
+.review fieldset {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  border: 1px solid var(--line);
+}
+.review legend {
+  font-size: 14px;
+  font-weight: 650;
+}
+.review fieldset label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 38px;
+  font-weight: 450;
+  cursor: pointer;
+}
+.review input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.review button:not(.primary) {
+  min-height: 40px;
+  color: var(--blue);
+  font-weight: 650;
+}
+.review [role="status"] {
+  color: var(--blue);
+}
+
+.schedule {
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.schedule h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.schedule p {
+  color: var(--muted);
+  margin: 8px 0;
+}
+.schedule .request {
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.sessionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.schedule button:not(.primary) {
+  color: var(--blue);
+  font-weight: 650;
+  min-height: 44px;
+}
+.schedule [role="status"]:not(:empty) {
+  margin-top: 12px;
+  font-weight: 600;
+}
+.schedule input {
+  min-width: 0;
+}
+
+.checkout,
+.receipt {
+  margin-block: 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--blue);
+}
+.checkout .primary {
+  height: auto;
+  padding: 10px 12px;
+  line-height: 1.35;
+}
+.receipt small {
+  color: var(--muted);
+}
