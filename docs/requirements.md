@@ -54,3 +54,7 @@ A provisioned coach can submit a first listing, revise it and resubmit after fee
 - A linked coach can add and withdraw future slots for a published listing. The profile and directory read the same available inventory. Display absolute instants in the player's selected zone.
 - A signed-in player requests a slot. Only participants see the request and only its coach can respond. Concurrent acceptance of overlapping sessions yields one hold. Adjacent sessions remain bookable.
 - Show deadlines. Expired holds release inventory without requiring a browser action. Declined and expired requests cannot be accepted. Payment and confirmation remain Step 5.
+
+### Checkout acceptance (BE8–BE9)
+
+Only the player holding a valid accepted request can review the server quote and agree to its total. Snapshot the coach, listing, time, duration, currency and rate at agreement. Reject stale or altered quotes. Deduplicate retries and provider events. Confirm once after verified payment, release failed holds, and reconcile late success without replacing a newer reservation. Keep payment history private to the player.

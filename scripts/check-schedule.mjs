@@ -1,3 +1,4 @@
+import { checkCheckout } from "./check-checkout.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 
@@ -139,6 +140,18 @@ export async function checkSchedule({
       (await mine(player)).find((r) => r.request_id === final).status,
       "declined",
     );
+    await checkCheckout({
+      ok,
+      player,
+      staff,
+      api,
+      sql,
+      listing,
+      add,
+      request,
+      respond,
+      times,
+    });
     console.log(
       "Session privacy, competing holds, adjacency, withdrawal and expiry passed.",
     );

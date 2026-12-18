@@ -29,3 +29,9 @@ Keep operator-provisioned coach access from Step 2. Store private revision histo
 The user chose 60-minute sessions, a 24-hour coach response deadline and a 15-minute payment hold on acceptance. Cap deadlines at session start. Accepting one request declines all overlapping pending requests for that coach. Withdrawing a time declines its pending requests. Accepted sessions cannot be withdrawn. Intervals include their start and exclude their end.
 
 Store absolute instants. Coaches enter device-local time. Show sessions and deadlines in the selected search zone. Reads apply expiry immediately and the next schedule write persists expiry under the listing lock. Checkout must check the deadline independently.
+
+## 2026-12-18 · Test checkout
+
+The user selected Stripe test mode plus a local simulator and automatic full refunds for late payments. Run a separate loopback Node process. It validates the bearer token against local Supabase and keeps privileged database calls out of the browser. Use one attempt per accepted request. Lock the price when the player agrees to the latest server quote. All pilot sessions last one hour, so the USD total in cents equals the hourly rate.
+
+Only the payment service can reconcile a verified event against the stored session, booking, amount and currency. A redirect cannot confirm a booking. A failed payment releases the slot. A payment arriving after release enters refund_pending. Retry the full refund with the same payment-specific idempotency key. Never reinstate that reservation.

@@ -107,6 +107,28 @@ export type Database = {
           starts_at: string;
         }[];
       };
+      bind_checkout: {
+        Args: { attempt: string; session_key: string };
+        Returns: undefined;
+      };
+      checkout_order: {
+        Args: {
+          agreed: Json;
+          booking: string;
+          gateway: string;
+          player: string;
+        };
+        Returns: Json;
+      };
+      my_payments: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          booking: string;
+          payment_status: string;
+          provider: string;
+          snapshot: Json;
+        }[];
+      };
       my_requests: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -125,6 +147,23 @@ export type Database = {
           slot_id: string;
           starts_at: string;
         }[];
+      };
+      payment_event: {
+        Args: {
+          amount_minor: number;
+          booking: string;
+          currency_code: string;
+          event_key: string;
+          gateway: string;
+          outcome: string;
+          payment_key: string;
+          session_key: string;
+        };
+        Returns: string;
+      };
+      record_refund: {
+        Args: { complete: boolean; payment_key: string; refund_key: string };
+        Returns: undefined;
       };
       request_session: { Args: { slot: string }; Returns: string };
       respond_session: {

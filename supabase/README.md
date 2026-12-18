@@ -48,3 +48,21 @@ The listing_review view exposes the current proposal to its coach and pending pr
 Run the migration before testing. Coaches with published listings can add future 60-minute sessions in Account using device-local time. Players see sessions on profiles in the selected search zone. Signed-in players request a time and check Account for the response. The coach can accept or decline there. Open schedules and profile availability refresh every 30 seconds. Reload the directory to see changes made by other users.
 
 The seed imports future demo timestamps into session_slots. The directory derives next_at from available_sessions. Never use the legacy timestamp for booking. Payment is not implemented. Holds expire after 15 minutes or at session start. Reads exclude elapsed holds immediately. Future payment writes must lock the schedule and check both status and deadline.
+
+## Step 5 · Local checkout
+
+After migrating, run `npm run payments` in a separate terminal alongside `npm run dev`. The payment process uses the local Supabase CLI, binds to 127.0.0.1:4242 and defaults to the simulator. Vite proxies /api/payments to it. Open Account as the player after a coach accepts a request. Choose Review checkout. Simulate payment confirms the session. Simulate failure releases the time. Neither charges money. A checkout stays on its original provider, so create a new request when switching modes.
+
+### Stripe sandbox
+
+1. Use the [Stripe CLI webhook instructions](https://docs.stripe.com/webhooks) to authenticate in test mode and run the following command in a separate terminal.
+
+   ```sh
+   stripe listen --events checkout.session.completed,checkout.session.expired,payment_intent.payment_failed,refund.updated --forward-to http://127.0.0.1:4242/api/payments/webhook
+   ```
+
+2. Create an ignored `.env.payments.local` in the project root. Set PAYMENT_MODE to stripe, STRIPE_SECRET_KEY to the sandbox secret key and STRIPE_WEBHOOK_SECRET to the signing secret from the listener. APP_URL defaults to http://localhost:5173. Set it to your actual local Vite origin if different. Keep credentials out of VITE_ variables, version control and logs.
+3. Restart `npm run payments`. Request a new time, accept it as the coach and continue to Stripe as the player. Use [Stripe test payment methods](https://docs.stripe.com/testing). Confirm the receipt in Account after webhook delivery. Check duplicate delivery and a payment completed after the hold expires. Stripe Checkout can stay open beyond the app's deadline. Late success must refund the entire payment and leave the request expired.
+4. To resume simulation, set PAYMENT_MODE to simulator and restart the payment process.
+
+The server checks the [webhook signature](https://docs.stripe.com/webhooks/signature) over the raw body. It uses [idempotency keys](https://docs.stripe.com/api/idempotent_requests) for hosted sessions and [refunds](https://docs.stripe.com/api/refunds/create). If a refund request fails, redeliver the original signed event after resolving the error. Review unresolved refund_pending records in the sandbox. No live keys, payouts or production deployment are supported.

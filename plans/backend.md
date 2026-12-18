@@ -2,7 +2,7 @@
 
 After verifying each step, update this plan and commit the step’s code, tests and documentation together.
 
-The read-only directory runs on local Supabase through Docker. The schema, seed, public view and React loader are implemented. The directory checkpoint passed on December 17, 2026. Account access passed local verification on December 18, 2026. Step 3 passed local verification. Step 4 passed local verification. Checkout is next.
+The read-only directory runs on local Supabase through Docker. The schema, seed, public view and React loader are implemented. The directory checkpoint passed on December 17, 2026. Account access passed local verification on December 18, 2026. Step 3 passed local verification. Step 4 passed local verification. Step 5 passed local simulation and signed webhook fixture tests. A Stripe sandbox transaction remains unverified.
 
 ## What the page already does
 
@@ -41,6 +41,8 @@ Run `npm test` and `npm run backend:test` with local Supabase running. See the [
 2. **Account access (BE12–BE13) · Complete locally.** Email signup, login, session restoration, refresh and sign-out use Supabase Auth. PostgreSQL exposes only the caller’s assignment. See [local setup and role grants](../supabase/README.md).
 3. **Listing review (BE10–BE11) · Complete locally.** Use the account assignments to authorize coach and staff actions. Derive the submitting coach from the signed-in account. Store proposed revisions separately from public data. Staff approve a specific revision or return it for edits. Publish only the approved revision in a transaction. Reject stale approvals. Test ownership, self-approval attempts and concurrent submissions.
 4. **Scheduling (BE7) · Complete locally.** Coaches manage 60-minute sessions in Account. Profiles and discovery share live inventory. Competing requests remain pending for up to 24 hours. Acceptance declines conflicts and holds the time for up to 15 minutes. Both deadlines stop at session start. PostgreSQL prevents overlapping holds and confirmed sessions. See [scheduling decisions](../docs/decisions.md) and [verification](../reports/verification.md).
-5. **Checkout (BE8–BE9).** Verify the player owns the request and its state is awaiting payment within the deadline. Reject direct checkout attempts on pending, declined or expired requests. Snapshot the agreed listing and amount on the booking. Confirm only after verified payment. Associate payment attempts with an idempotency key and process provider events once by event ID. Reconcile late success after expiry without displacing another booking. Test price tampering, duplicate events, failures, expiry and access from another player.
+5. **Checkout (BE8–BE9) · Implemented locally.** Verify the player owns the request and its state is awaiting payment within the deadline. Reject direct checkout attempts on pending, declined or expired requests. Snapshot the agreed listing and amount on the booking. Confirm only after verified payment. Associate payment attempts with an idempotency key and process provider events once by event ID. Automatically refund late success in full without displacing another booking. Test price tampering, duplicate events, failures, expiry and access from another player.
 
-The first development checkpoint covers a local database read through the browser with the same eight listings, passing matching tests and demonstrable publication controls. See [open decisions](../reports/decisions-needed.md) before implementing writes.
+## Remaining verification
+
+Use the [local setup](../supabase/README.md) to run a Stripe sandbox transaction with forwarded webhooks, including a late refund. See [verification](../reports/verification.md) and [open decisions](../reports/decisions-needed.md) before any production payment work.

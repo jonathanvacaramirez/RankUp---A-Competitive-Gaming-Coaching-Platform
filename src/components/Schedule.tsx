@@ -1,3 +1,4 @@
+import { Checkout, Receipt } from "./Checkout";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "../data/auth";
 import type { Database } from "../data/database.types";
@@ -80,8 +81,8 @@ export function AvailableSessions({
           {signedIn ? (
             <p>
               The coach has up to 24 hours to respond. Once accepted, pay within
-              15 minutes or before the start, whichever comes first. Checkout
-              isn’t available yet.
+              15 minutes or before the start, whichever comes first. Payments
+              are in test mode.
             </p>
           ) : (
             <p>Close this profile and sign in to request a time.</p>
@@ -115,6 +116,7 @@ export function Schedule({
   zone: string;
   changed: () => void;
 }) {
+  const [payments, setPayments] = useState<API["my_payments"]["Returns"]>([]);
   const [requests, setRequests] = useState<API["my_requests"]["Returns"]>([]);
   const [slots, setSlots] = useState<API["my_schedule"]["Returns"]>([]);
   const [attempt, reload] = useState(0);
@@ -130,9 +132,11 @@ export function Schedule({
     void Promise.all([
       supabase.rpc("my_requests").order("starts_at").abortSignal(c.signal),
       upcoming,
-    ]).then(([r, s]) => {
+      supabase.rpc("my_payments").abortSignal(c.signal),
+    ]).then(([r, s, history]) => {
       if (c.signal.aborted) return;
-      setFailed(!!(r.error || s?.error));
+      setFailed(!!(r.error || s?.error || history.error));
+      setPayments(history.data ?? []);
       setRequests(r.data ?? []);
       setSlots(s?.data ?? []);
     });
@@ -200,11 +204,30 @@ export function Schedule({
             {r.status === "pending"
               ? "Response due " + format(r.deadline, zone)
               : r.status === "awaiting_payment"
-                ? "Awaiting payment until " +
-                  format(r.deadline, zone) +
-                  " · Checkout unavailable"
+                ? "Awaiting payment until " + format(r.deadline, zone)
                 : r.status}
           </div>
+          {!r.as_coach &&
+            payments
+              .filter((p) => p.booking === r.request_id)
+              .map((p) => (
+                <Receipt
+                  key={p.booking}
+                  snapshot={p.snapshot}
+                  status={p.payment_status}
+                  provider={p.provider}
+                />
+              ))}
+          {!r.as_coach && r.status === "awaiting_payment" && (
+            <Checkout
+              booking={r.request_id}
+              zone={zone}
+              refresh={() => {
+                reload((n) => n + 1);
+                changed();
+              }}
+            />
+          )}
           {r.as_coach && r.status === "pending" && (
             <div className="sessionRow">
               {[true, false].map((accept) => (

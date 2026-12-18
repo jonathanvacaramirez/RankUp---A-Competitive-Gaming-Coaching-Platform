@@ -70,3 +70,10 @@ December 14, 2026 · Requirements review against the React prototype. npm test p
 - Chrome passed at 320px for the coach and 1440px for the player. New York’s missing 02:30 time on March 14, 2027 was rejected. A 01:30 EST session was added, requested and accepted. The player saw the payment deadline.
 - All 20 standard tests passed. The backend suite ran the opt-in REST check. TypeScript and Vite builds passed. The configured build warned about a 559 kB bundle. No deployment or database reset. The project workflow skill files remain absent, so review followed AGENTS.md.
 - Limitations include device-local entry defaulting to the earlier instance of a repeated fall hour, directory refresh across browsers requiring a reload, and no checkout until Step 5.
+
+## 2026-12-18 · Step 5 checkout
+
+- Applied the local migration and regenerated types. npm run backend:test passed with temporary users. Tests covered unauthenticated access, ownership, pending, declined and expired requests, direct confirmation denial, altered prices, changed rates, retries, failed payment release and receipt isolation.
+- Real Stripe SDK signature verification ran against locally signed fixtures. Mocked provider responses exercised session creation, invalid signatures, mismatched booking, currency, amount and session, duplicate events, failure notifications and full refund retry after expiry. The replacement booking stayed held.
+- Headless Chrome completed simulated checkout at 320px. A change from USD 32 to USD 34.50 required another review. The player saw the receipt after reload and the coach saw only confirmation. All 20 standard tests passed plus the backend suite. The configured Vite build passed with a 563 kB chunk warning.
+- No Stripe test credentials or CLI were configured. Hosted checkout, actual webhook delivery and provider refund settlement remain unverified. No live charges or deployment. The simulator server was stopped after verification. Review followed AGENTS.md directly because the implementation, review and verification skills were absent.

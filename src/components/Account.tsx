@@ -31,6 +31,21 @@ export function Account({
 
   const userId = user?.id;
   useEffect(() => {
+    if (!userId) return;
+    const url = new URL(location.href);
+    const result = url.searchParams.get("checkout");
+    if (result !== "return" && result !== "cancel") return;
+    url.searchParams.delete("checkout");
+    history.replaceState(history.state, "", url);
+    setOpen(true);
+    dialog.current?.showModal();
+    setMessage(
+      result === "cancel"
+        ? "Checkout closed. You can retry before the hold expires."
+        : "Check your session requests for payment confirmation.",
+    );
+  }, [userId]);
+  useEffect(() => {
     if (!supabase || !userId || !open) return;
     const controller = new AbortController();
     setRole("Checking access…");
