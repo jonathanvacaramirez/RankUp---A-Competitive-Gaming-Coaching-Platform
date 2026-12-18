@@ -2,7 +2,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../data/auth";
 
-export function Account() {
+import { ListingReview } from "./ListingReview";
+
+export function Account({ onPublish }: { onPublish: () => void }) {
+  const [coachId, setCoachId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [user, setUser] = useState<User | null>(null);
   const [register, setRegister] = useState(false);
@@ -19,22 +22,24 @@ export function Account() {
     return () => data.subscription.unsubscribe();
   }, []);
 
+  const userId = user?.id;
   useEffect(() => {
-    if (!supabase || !user || !open) return;
+    if (!supabase || !userId || !open) return;
     const controller = new AbortController();
     setRole("Checking access…");
     void supabase
       .from("my_account")
-      .select("role")
-      .eq("user_id", user.id)
+      .select("role,coach_id")
+      .eq("user_id", userId)
       .abortSignal(controller.signal)
       .single()
       .then(({ data }) => {
-        if (!controller.signal.aborted)
-          setRole(data?.role ?? "Access unavailable. Reopen to retry.");
+        if (controller.signal.aborted) return;
+        setCoachId(data?.coach_id ?? null);
+        setRole(data?.role ?? "Access unavailable. Reopen to retry.");
       });
     return () => controller.abort();
-  }, [user, open]);
+  }, [userId, open]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -126,6 +131,14 @@ export function Account() {
           <>
             <p>{user.email}</p>
             <p className="accountRole">{role}</p>
+            {open && (role === "coach" || role === "staff") && (
+              <ListingReview
+                key={user.id}
+                role={role}
+                coachId={coachId}
+                onPublish={onPublish}
+              />
+            )}
             <button className="primary" disabled={busy} onClick={signOut}>
               Sign out
             </button>

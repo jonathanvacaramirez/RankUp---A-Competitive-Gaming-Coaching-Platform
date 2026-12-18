@@ -228,7 +228,7 @@ export default function App() {
             <Bookmark /> <span>Saved coaches</span>
             {saved.length > 0 && ` (${saved.length})`}
           </button>
-          <Account />
+          <Account onPublish={() => setAttempt((value) => value + 1)} />
         </div>
       </header>
       <main>

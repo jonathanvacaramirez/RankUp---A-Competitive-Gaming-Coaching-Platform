@@ -19,3 +19,7 @@ Use local Supabase PostgreSQL with an anonymous read-only REST view for the pilo
 ## 2026-12-18 · Account access
 
 Use Supabase Auth for email and password sessions. Every authenticated user has player access. A private assignment adds coach or staff permissions. An operator links a coach to an existing profile or grants staff access. Keep assignments out of editable metadata and read them from PostgreSQL so revocation does not wait for token refresh. Guest bookmarks remain browser-local.
+
+## 2026-12-18 · Listing review
+
+Keep operator-provisioned coach access from Step 2. Store private revision history separately from the public directory. Serialize submissions per coach and compare the last seen revision. Publish profile and listing together, preserving the listing ID, reviews and availability. Coach onboarding starts with the linked profile. Public self-enrollment is outside this workflow.

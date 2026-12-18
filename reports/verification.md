@@ -56,3 +56,10 @@ December 14, 2026 · Requirements review against the React prototype. npm test p
 - BE13. Local checks denied anonymous account reads and role edits, ignored a staff claim in signup metadata, hid another user's assignment and verified coach, staff and revoked access without a new login.
 - The 20 standard tests, backend suite including five loader tests, and build passed. TypeScript still checks application code strictly. skipLibCheck bypasses declaration checks due to conflicting WebAuthn types in Supabase Auth and the DOM library.
 - Local email confirmation was disabled. Hosted confirmation and delivery remain unverified. The implementation, review and verification skill files were absent, so review followed AGENTS.md directly.
+
+## 2026-12-18 · Step 3 listing review
+
+- Applied the migration to local Supabase and regenerated public database types. The backend suite passed, including two simultaneous submission attempts with one winner, unrelated coach isolation, invalid game rank, unauthorized edits, self-review after role change, feedback, resubmission, stale decisions and publication with stable listing ID. Pending edits preserved public data.
+- Headless Chrome passed with a 320px coach window and 1440px staff window. Submitted, returned with feedback, edited, resubmitted and approved a temporary listing. Removed test accounts and listings.
+- 20 standard tests passed. The backend suite ran the opt-in REST test. TypeScript and Vite builds passed. The configured local build warned about a 554 kB minified chunk. No deployment performed.
+- Used AGENTS.md directly because the implementation, review and verification skills remain absent. Account role loading now depends on user ID to avoid clearing edits during token refresh. A timed refresh during editing was not simulated.

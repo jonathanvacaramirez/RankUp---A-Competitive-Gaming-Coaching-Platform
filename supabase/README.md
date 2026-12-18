@@ -36,3 +36,9 @@ delete from private.account_roles where user_id = '<auth-user-uuid>';
 ```
 
 The account dialog reads public.my_account on open. Future protected operations must enforce permissions in PostgreSQL. The local backend tests create and remove a temporary Auth user and coach.
+
+## Listing review
+
+After assigning the roles above to separate accounts, open Account as a coach. Submit a listing for review. Open Account as staff and choose Approve and publish or enter feedback and choose Return for edits. Refresh the queue for new submissions. Coaches can reopen Account to see feedback and submit changes. Closing the dialog discards unsent edits.
+
+The listing_review view exposes the current proposal to its coach and pending proposals to staff. submit_listing expects an empty previous_id on first submission and the current revision ID thereafter. review_listing accepts only a pending revision ID. Keep the game catalog in the submission function aligned with src/data/coaches.ts.

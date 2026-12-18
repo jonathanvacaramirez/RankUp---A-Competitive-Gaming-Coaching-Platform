@@ -12,6 +12,58 @@ export type Database = {
       [_ in never]: never;
     };
     Views: {
+      listing_review: {
+        Row: {
+          approach: string;
+          coach_id: string;
+          feedback: string | null;
+          game: string;
+          hourly_rate_minor: number;
+          id: string;
+          levels: string[];
+          name: string;
+          rank: string;
+          region_code: string;
+          specialties: string[];
+          status: string;
+          submitted_at: string;
+          zone: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          approach?: string | null;
+          coach_id?: string | null;
+          feedback?: string | null;
+          game?: string | null;
+          hourly_rate_minor?: number | null;
+          id?: string | null;
+          levels?: string[] | null;
+          name?: string | null;
+          rank?: string | null;
+          region_code?: string | null;
+          specialties?: string[] | null;
+          status?: string | null;
+          submitted_at?: string | null;
+          zone?: string | null;
+        };
+        Update: {
+          approach?: string | null;
+          coach_id?: string | null;
+          feedback?: string | null;
+          game?: string | null;
+          hourly_rate_minor?: number | null;
+          id?: string | null;
+          levels?: string[] | null;
+          name?: string | null;
+          rank?: string | null;
+          region_code?: string | null;
+          specialties?: string[] | null;
+          status?: string | null;
+          submitted_at?: string | null;
+          zone?: string | null;
+        };
+        Relationships: [];
+      };
       my_account: {
         Row: {
           coach_id: string | null;
@@ -46,7 +98,25 @@ export type Database = {
       };
     };
     Functions: {
-      [_ in never]: never;
+      review_listing: {
+        Args: { approve: boolean; note: string; revision_id: string };
+        Returns: undefined;
+      };
+      submit_listing: {
+        Args: {
+          coach_rank: string;
+          description: string;
+          display_name: string;
+          goals: string[];
+          previous_id: string;
+          price_minor: number;
+          region: string;
+          selected_game: string;
+          taught_levels: string[];
+          time_zone: string;
+        };
+        Returns: string;
+      };
     };
     Enums: {
       [_ in never]: never;

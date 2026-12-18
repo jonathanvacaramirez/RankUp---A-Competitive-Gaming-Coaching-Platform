@@ -44,3 +44,7 @@ The first milestone replaces bundled profiles with persistent listings. The firs
 
 - BE12. Guests can browse and keep local bookmarks. Players can register with email and password, sign in, restore and refresh a session, and sign out.
 - BE13. New users are players. Only trusted database operations can grant coach or staff access. A coach account maps to one coach. Users can read only their own assignment and cannot change it through metadata or the API.
+
+### Listing review acceptance (BE10–BE11)
+
+A provisioned coach can submit a first listing, revise it and resubmit after feedback. Only that coach and assigned staff can access the proposal. Concurrent submissions based on the same version produce one winner. Staff can return a revision with feedback or publish it atomically. Old decisions and self-approval fail. Pending edits leave the prior public profile, listing ID and rate intact.
