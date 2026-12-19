@@ -67,3 +67,7 @@ The local seed supplies three future sessions per demo coach on a fresh database
 ### Frontend Step 1 · Local role testing
 
 An opt-in development server provisions four reusable local identities. Player and applicant initially have player access. Coach manages the existing Legend demo profile. Staff sees listing review. Switching changes the actual authenticated user and refreshes all account data without granting roles in React. Preserve existing unrelated accounts and assignments. Ordinary development and production builds exclude the switcher and login endpoint.
+
+### Frontend Step 2 · Coach applications
+
+Both standard players and the Applicant fixture can apply through Account. Collect a display name, game-specific rank, coaching experience, region, time zone, approach, USD hourly rate and optional HTTPS profile links. Only the applicant can read their current submission. Reject anonymous, coach and staff submissions and simultaneous duplicate applications. Show pending status and allow returned applications to be corrected and resubmitted with feedback. Preserve account roles and public listings throughout.

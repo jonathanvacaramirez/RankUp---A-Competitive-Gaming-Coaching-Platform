@@ -13,7 +13,7 @@ npm run dev
 
 First startup downloads the containers and runs migrations and the development seed. Later starts reuse the local database. Use `npm run backend:stop` to stop it. Run migrations after pulling new database changes. To restore missing sample rows in a local development database, run `docker exec -i supabase_db_gaming_coaching_app psql -U postgres -v ON_ERROR_STOP=1 < supabase/seed.sql`. Existing rows keep their edits. Replay the seed to refresh expired demo times.
 
-Development reads [published listings](http://127.0.0.1:54321/rest/v1/public_listings?order=display_order.asc,id.asc) from the local REST gateway. This stack includes Auth and excludes Studio. Restart older stacks with backend:stop and backend:start before migrating. The integration checks expect the eight original sample rows. The publication checks roll back their changes. The concurrency test commits an unpublished listing for a temporary coach and deletes both records in cleanup.
+Development reads [published listings](http://127.0.0.1:54321/rest/v1/public_listings?order=display_order.asc,id.asc) from the local REST gateway. This stack includes Auth and excludes Studio. Restart older stacks with backend:stop and backend:start before migrating. The integration checks expect the eight demo IDs and account for approved listing revisions. The publication checks roll back their changes. The concurrency test commits an unpublished listing for a temporary coach and deletes both records in cleanup.
 
 For a local production preview, build with `VITE_SUPABASE_URL=http://127.0.0.1:54321 npm run build -- --mode development`, then run `npm run preview`. Hosted builds require their own VITE_SUPABASE_URL and the project's VITE_SUPABASE_PUBLISHABLE_KEY. Vite exposes both values to browsers. Keep private keys server-side. Apply migrations only to hosted environments and reserve IDs 1–8 for the demo.
 
@@ -74,10 +74,16 @@ With local Supabase running and the development publishable key configured, run 
 | Button | Email | What to check |
 |---|---|---|
 | Player | player@example.com | Request a time on Legend’s calendar, then check Account. |
-| Applicant | applicant@example.com | Independent player account reserved for the Step 2 application form. |
+| Applicant | applicant@example.com | Choose Become a coach to test an application with player access. |
 | Coach · Legend | coach@example.com | Open Account to see incoming requests, accept or decline, manage availability and edit the listing. |
 | Staff | staff@example.com | Review submitted listing revisions. The queue starts empty until a coach submits changes. |
 
-Try Player → Coach → Player to follow one request. Use separate browser profiles for simultaneous views. Switching sessions discards unsaved edits. Saved coaches are shared within the browser. Changes persist in your local database, including approved listings, so approval can change the original fixture values expected by directory tests.
+Try Player → Coach → Player to follow one request. Use separate browser profiles for simultaneous views. Switching sessions discards unsaved edits. Saved coaches are shared within the browser. Changes persist in your local database, including approved listings.
 
 Startup creates missing test identities and reuses marked accounts. Existing unmarked email addresses and conflicting coach assignments prevent setup. The server only accepts same-origin requests from the local machine. Anyone using this local test app can act as these accounts. Do not expose it through a tunnel. Stop it with Ctrl+C. The ordinary dev command and production build omit the switcher.
+
+## Coach applications
+
+Run `npm run backend:migrate` after pulling this step. In the local test app, open Sign in or Account, choose Applicant and select Become a coach. Regular players have the same option. Select a game and current rank, describe your experience and coaching approach, choose a region and time zone, and enter an hourly rate in USD. Optional HTTPS profile links go on separate lines.
+
+Submission persists a private pending application. Reopen Account to check its status. A returned application displays feedback and lets the player edit and resubmit. Staff application review arrives in Step 3. Until then a submission remains pending. The existing staff listing queue only reviews edits from established coaches. Application tests use temporary accounts and simulate a return in the local database.

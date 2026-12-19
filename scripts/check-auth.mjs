@@ -1,3 +1,4 @@
+import { checkApplication } from "./check-application.mjs";
 import { checkSchedule } from "./check-schedule.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -84,6 +85,12 @@ try {
   const registration = await staff.auth.signUp({ email: staffEmail, password });
   assert.ifError(registration.error);
   const reviewer = registration.data.user.id;
+  await checkApplication({
+    applicant: staff,
+    other: api,
+    guest: client(),
+    sql,
+  });
   const proposal = {
     previous_id: "",
     display_name: "New coach",

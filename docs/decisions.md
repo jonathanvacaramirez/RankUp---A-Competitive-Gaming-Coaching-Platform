@@ -39,3 +39,7 @@ Only the payment service can reconcile a verified event against the stored sessi
 ## 2026-12-18 · Local test identities
 
 Use a separate loopback-only Vite configuration for role testing. Provision marked local Supabase users with random passwords and sign in through one-time tokens. Keep the administrative client server-side and bind the endpoint to four verified fixture identities. Use the existing role checks and leave applicant access unchanged for the application workflow.
+
+## 2026-12-19 · Coach applications
+
+Applications belong to an authenticated player. Listing revisions belong to an established coach. Keep separate histories so an application never edits the test coach or grants access. Append a new version only after feedback, checking the returned version ID. Staff review and promotion follow in Step 3.

@@ -9,6 +9,7 @@ import {
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../data/auth";
 
+import { CoachApplication } from "./CoachApplication";
 import { Schedule } from "./Schedule";
 import { ListingReview } from "./ListingReview";
 
@@ -174,6 +175,9 @@ export function Account({
             <p className="accountRole">
               {roleOwner === user.id ? role : "Checking access…"}
             </p>
+            {open && roleOwner === user.id && role === "player" && (
+              <CoachApplication key={user.id} setBusy={setBusy} />
+            )}
             {open && (
               <Schedule
                 key={`schedule-${user.id}`}

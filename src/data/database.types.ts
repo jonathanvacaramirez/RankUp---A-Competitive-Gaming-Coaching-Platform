@@ -73,6 +73,55 @@ export type Database = {
         ComputedFields: never;
         Relationships: [];
       };
+      my_coach_application: {
+        Row: {
+          approach: string;
+          experience: string;
+          feedback: string | null;
+          game: string;
+          hourly_rate_minor: number;
+          id: string;
+          name: string;
+          profile_links: string[];
+          rank: string;
+          region_code: string;
+          status: string;
+          submitted_at: string;
+          zone: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          approach?: string | null;
+          experience?: string | null;
+          feedback?: string | null;
+          game?: string | null;
+          hourly_rate_minor?: number | null;
+          id?: string | null;
+          name?: string | null;
+          profile_links?: string[] | null;
+          rank?: string | null;
+          region_code?: string | null;
+          status?: string | null;
+          submitted_at?: string | null;
+          zone?: string | null;
+        };
+        Update: {
+          approach?: string | null;
+          experience?: string | null;
+          feedback?: string | null;
+          game?: string | null;
+          hourly_rate_minor?: number | null;
+          id?: string | null;
+          name?: string | null;
+          profile_links?: string[] | null;
+          rank?: string | null;
+          region_code?: string | null;
+          status?: string | null;
+          submitted_at?: string | null;
+          zone?: string | null;
+        };
+        Relationships: [];
+      };
       public_listings: {
         Row: {
           approach: string;
@@ -99,6 +148,21 @@ export type Database = {
     };
     Functions: {
       add_session: { Args: { start_time: string }; Returns: string };
+      apply_to_coach: {
+        Args: {
+          background_text: string;
+          description: string;
+          display_name: string;
+          links: string[];
+          player_rank: string;
+          previous_id: string;
+          rate_minor: number;
+          region: string;
+          selected_game: string;
+          time_zone: string;
+        };
+        Returns: string;
+      };
       available_sessions: {
         Args: Record<PropertyKey, never>;
         Returns: {

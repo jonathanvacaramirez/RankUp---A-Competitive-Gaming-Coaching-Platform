@@ -5,7 +5,7 @@ import {
   loadDirectory,
 } from "./loadDirectory";
 import { coaches } from "./directory";
-import { matches } from "./coaches";
+import { matches, regions, type Coach } from "./coaches";
 
 const row = {
   id: 1,
@@ -52,9 +52,59 @@ test("rejects invalid or ambiguous listings", () => {
   }
   expect(() => parseDirectory([row, row])).toThrow();
 });
+// Approved demo edits survive reseeding. Use the last approved revision as
+// independent evidence for editable fields, even if a newer edit is pending.
+async function expectedDirectory() {
+  const { execFileSync } = await import("node:child_process");
+  const output = execFileSync(
+    "docker",
+    [
+      "exec",
+      "supabase_db_gaming_coaching_app",
+      "psql",
+      "-XqAt",
+      "-U",
+      "postgres",
+      "-c",
+      `
+  select coalesce(json_agg(changes),'[]') from (
+    select distinct on (l.id) l.id, r.name,r.game,r.rank,r.levels,r.specialties,r.approach,
+      r.zone,r.region_code,r.hourly_rate_minor
+    from private.listing_revisions r join private.listings l using(coach_id)
+    where r.status='approved'
+    order by l.id,r.reviewed_at desc
+  ) changes`,
+    ],
+    { encoding: "utf8" },
+  );
+  const revisions: (Pick<
+    Coach,
+    | "id"
+    | "name"
+    | "game"
+    | "rank"
+    | "levels"
+    | "specialties"
+    | "approach"
+    | "zone"
+  > & { region_code: string; hourly_rate_minor: number })[] =
+    JSON.parse(output);
+  return coaches.map((coach) => {
+    const approved = revisions.find((row) => row.id === coach.id);
+    if (!approved) return coach;
+    const { region_code, hourly_rate_minor, ...fields } = approved;
+    const region = regions
+      .find((label) => label.startsWith(region_code + " - "))
+      ?.split(" - ")[1];
+    if (!region) throw Error("Unknown approved region");
+    return { ...coach, ...fields, region, hourlyRate: hourly_rate_minor / 100 };
+  });
+}
+
 test.runIf(process.env.RANKUP_LOCAL_TEST === "1")(
   "local REST directory matches fixtures and denies anonymous writes",
   async () => {
+    const expected = await expectedDirectory();
     const directory = await loadDirectory(AbortSignal.timeout(5000));
     expect(directory.map((c) => c.id)).toEqual(coaches.map((c) => c.id));
     const responseTimes = await fetch(
@@ -63,7 +113,7 @@ test.runIf(process.env.RANKUP_LOCAL_TEST === "1")(
     expect(responseTimes.ok).toBe(true);
     const slots: { listing_id: number; starts_at: string }[] =
       await responseTimes.json();
-    for (const [index, coach] of coaches.entries()) {
+    for (const [index, coach] of expected.entries()) {
       const { next, ...fields } = coach;
       expect(directory[index]).toMatchObject({ ...fields, demo: true });
       const earliest = slots.find((s) => s.listing_id === coach.id);
@@ -71,15 +121,16 @@ test.runIf(process.env.RANKUP_LOCAL_TEST === "1")(
         earliest ? new Date(earliest.starts_at) : null,
       );
     }
-    expect(
-      matches(directory, {
-        game: "Valorant",
-        goal: "Aim training",
-        rank: "Gold",
-        region: "Europe",
-        zone: "UTC",
-      }).map((c) => c.id),
-    ).toEqual([6, 8, 1, 4, 5, 7]);
+    const query = {
+      game: "Valorant",
+      goal: "Aim training",
+      rank: "Gold",
+      region: "Europe",
+      zone: "UTC",
+    } as const;
+    expect(matches(directory, query).map((c) => c.id)).toEqual(
+      matches(expected, query).map((c) => c.id),
+    );
     const url = "http://127.0.0.1:54321/rest/v1/public_listings";
     const response = await fetch(url + "?id=eq.-1", {
       method: "PATCH",

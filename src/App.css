@@ -881,3 +881,38 @@ dialog.account {
 .receipt small {
   color: var(--muted);
 }
+
+.applyTrigger {
+  margin-bottom: 16px;
+}
+.application {
+  container-type: inline-size;
+}
+.application h3 {
+  font:
+    750 21px/1.2 "Inter Variable",
+    sans-serif;
+  text-transform: none;
+  letter-spacing: -0.03em;
+}
+.applicationPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@container (max-width:380px) {
+  .applicationPair {
+    grid-template-columns: 1fr;
+  }
+}
+.application .feedback {
+  border-left: 3px solid var(--blue);
+  padding-left: 12px;
+  white-space: pre-wrap;
+}
+.application form {
+  padding-top: 0;
+}
+.application select {
+  appearance: auto;
+}
